@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How did we do? · JS Jewelry</title>
+<meta name="description" content="Tell us about your JS Jewelry piece. Two minutes, a few taps.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#000000">
+<link rel="icon" type="image/png" href="/favicon.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="JS Jewelry">
+<meta property="og:title" content="How did we do? · JS Jewelry">
+<meta property="og:description" content="A few quick taps about your piece. Thank you for choosing JS Jewelry.">
+<meta property="og:image" content="https://jsjewelry.online/media/holiday-opener-poster.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300&family=Jost:wght@300;400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/site.css">
+<style>
+  .rv{max-width:620px;margin:0 auto;padding:40px 24px 90px}
+  .rv section{padding:0}
+  .rv-top{display:flex;justify-content:center;padding:26px 0 8px;border-bottom:1px solid var(--line)}
+  .rv-top img{height:54px;width:auto}
+  .rv h1{font-family:var(--display);font-weight:300;font-size:40px;line-height:1.1;margin:26px 0 10px;text-align:center}
+  .rv h1 em{font-style:italic}
+  .rv .lede{color:var(--mute);text-align:center;margin-bottom:34px}
+  .q{border-top:1px solid var(--line);padding:26px 0}
+  .q h2{font-family:var(--display);font-weight:400;font-size:24px;line-height:1.2;margin-bottom:4px}
+  .q .hint{color:var(--mute);font-size:13px;margin-bottom:14px}
+  .stars{display:flex;gap:10px;justify-content:flex-start}
+  .stars button{background:none;border:0;cursor:pointer;font-size:40px;line-height:1;color:#333;padding:2px;transition:color .15s,transform .15s}
+  .stars button.on{color:var(--gold)}
+  .stars button:active{transform:scale(.9)}
+  .chips{display:flex;flex-wrap:wrap;gap:10px}
+  .chip{font-family:var(--body);font-weight:300;font-size:14px;color:var(--bone);background:var(--raise);border:1px solid var(--line);border-radius:999px;padding:10px 16px;cursor:pointer;transition:border-color .2s,background .2s,color .2s}
+  .chip.on{border-color:var(--gold);background:rgba(217,180,95,.12);color:#F7E7BE}
+  input[type=text],textarea{width:100%;font:300 16px/1.6 var(--body);color:var(--bone);background:var(--raise);border:1px solid var(--line);border-radius:6px;padding:14px 16px}
+  input[type=text]:focus,textarea:focus{outline:none;border-color:var(--gold)}
+  textarea{min-height:110px;resize:vertical}
+  .go{display:block;width:100%;text-align:center;margin-top:30px;background:var(--gold);color:#000;border:0;cursor:pointer;font:400 12px var(--body);letter-spacing:.2em;text-transform:uppercase;padding:18px}
+  .go:disabled{opacity:.35;cursor:not-allowed}
+  .go.ghost{background:none;color:var(--gold);border:1px solid var(--gold);margin-top:12px}
+  #step2{display:none}
+  #draft{min-height:220px;font-size:16px}
+  .note{color:var(--mute);font-size:13px;text-align:center;margin-top:14px}
+  .toast{position:fixed;left:50%;bottom:28px;transform:translateX(-50%);background:var(--gold);color:#000;font-size:14px;padding:12px 20px;border-radius:999px;opacity:0;transition:opacity .3s;pointer-events:none}
+  .toast.show{opacity:1}
+  .done{display:none;text-align:center;padding:40px 0}
+  .done p{color:var(--mute)}
+</style>
+</head>
+<body>
+<div class="rv-top"><a href="/" aria-label="JS Jewelry home"><img src="/img/logo-mark.png" width="320" height="243" alt="JS Jewelry"></a></div>
+
+<main class="rv">
+  <section id="step1">
+    <h1>How did we <em>do</em>?</h1>
+    <p class="lede" id="hello">Thank you for trusting us with your piece. A few quick taps and we'll write your review for you. You just read it, change anything you like, and post.</p>
+
+    <div class="q">
+      <h2>How would you rate us?</h2>
+      <div class="stars" id="stars" role="radiogroup" aria-label="Rating">
+        <button type="button" data-v="1" aria-label="1 star">★</button>
+        <button type="button" data-v="2" aria-label="2 stars">★</button>
+        <button type="button" data-v="3" aria-label="3 stars">★</button>
+        <button type="button" data-v="4" aria-label="4 stars">★</button>
+        <button type="button" data-v="5" aria-label="5 stars">★</button>
+      </div>
+    </div>
+
+    <div class="q">
+      <h2>What did we make for you?</h2>
+      <div class="chips" data-group="item" data-single>
+        <button type="button" class="chip" data-v="engagement ring">Engagement ring</button>
+        <button type="button" class="chip" data-v="wedding band">Wedding band</button>
+        <button type="button" class="chip" data-v="custom piece">Custom piece</button>
+        <button type="button" class="chip" data-v="pendant">Pendant</button>
+        <button type="button" class="chip" data-v="grillz">Grillz</button>
+        <button type="button" class="chip" data-v="ring">Other ring</button>
+      </div>
+    </div>
+
+    <div class="q">
+      <h2>What stood out?</h2>
+      <p class="hint">Tap all that apply.</p>
+      <div class="chips" data-group="liked">
+        <button type="button" class="chip" data-v="quality">Quality &amp; craftsmanship</button>
+        <button type="button" class="chip" data-v="sparkle">The sparkle</button>
+        <button type="button" class="chip" data-v="design">Design matched my vision</button>
+        <button type="button" class="chip" data-v="comms">Great communication</button>
+        <button type="button" class="chip" data-v="honest">Honest, no pressure</button>
+        <button type="button" class="chip" data-v="fast">Fast turnaround</button>
+        <button type="button" class="chip" data-v="shipping">Shipping &amp; packaging</button>
+        <button type="button" class="chip" data-v="value">Great price for the quality</button>
+        <button type="button" class="chip" data-v="photos">Photos matched in person</button>
+      </div>
+    </div>
+
+    <div class="q">
+      <h2>How did it go when you saw it?</h2>
+      <div class="chips" data-group="moment" data-single>
+        <button type="button" class="chip" data-v="exceeded">Better than I expected</button>
+        <button type="button" class="chip" data-v="loved">Loved it right away</button>
+        <button type="button" class="chip" data-v="yes">She said yes</button>
+        <button type="button" class="chip" data-v="compliments">Getting compliments already</button>
+        <button type="button" class="chip" data-v="asexpected">Just what I ordered</button>
+      </div>
+    </div>
+
+    <div class="q">
+      <h2>Would you recommend us?</h2>
+      <div class="chips" data-group="rec" data-single>
+        <button type="button" class="chip" data-v="yes">Yes, already have</button>
+        <button type="button" class="chip" data-v="will">Yes, for sure</button>
+        <button type="button" class="chip" data-v="maybe">Maybe</button>
+      </div>
+    </div>
+
+    <div class="q">
+      <h2>Anything else, in your own words?</h2>
+      <p class="hint">Optional. Even a few words makes it yours.</p>
+      <textarea id="extra" placeholder="e.g. Shipped next day and it fit perfectly"></textarea>
+    </div>
+
+    <div class="q">
+      <h2>Your first name</h2>
+      <input type="text" id="name" autocomplete="given-name" placeholder="First name">
+    </div>
+
+    <button class="go" id="make" type="button" disabled>Write my review</button>
+  </section>
+
+  <section id="step2">
+    <h1>Here's your <em>review</em></h1>
+    <p class="lede">Read it over and change anything you want. It should sound like you.</p>
+    <textarea id="draft" aria-label="Your review"></textarea>
+    <button class="go" id="post" type="button">Copy &amp; post on Google</button>
+    <button class="go ghost" id="again" type="button">Try a different version</button>
+    <button class="go ghost" id="back" type="button">Change my answers</button>
+    <p class="note">Your review is copied for you. On Google, tap the stars, paste, and post.</p>
+  </section>
+
+  <section class="done" id="done">
+    <h1>Thank <em>you</em></h1>
+    <p>It means a lot to a small studio like ours. Enjoy wearing it.</p>
+  </section>
+</main>
+<div class="toast" id="toast">Review copied</div>
+
+<script>
+// Paste the Google "Ask for reviews" link here (Google Business Profile > Ask for reviews).
+var GOOGLE_REVIEW_URL = "";
+var FALLBACK_URL = "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent("JS Jewelry Asian Garden Mall Westminster CA");
+
+var state = {stars:0, item:"", liked:[], moment:"", rec:""};
+var qs = new URLSearchParams(location.search);
+if (qs.get("name")) { document.getElementById("name").value = qs.get("name"); document.getElementById("hello").textContent = "Thank you, " + qs.get("name") + ". A few quick taps and we'll write your review for you. You just read it, change anything you like, and post."; }
+if (qs.get("item")) { state.item = qs.get("item"); document.querySelectorAll('[data-group=item] .chip').forEach(function(c){ c.classList.toggle("on", c.dataset.v === state.item); }); }
+
+function $(id){ return document.getElementById(id); }
+function refresh(){ $("make").disabled = !(state.stars && state.item); }
+
+document.querySelectorAll("#stars button").forEach(function(b){
+  b.addEventListener("click", function(){
+    state.stars = +b.dataset.v;
+    document.querySelectorAll("#stars button").forEach(function(x){ x.classList.toggle("on", +x.dataset.v <= state.stars); });
+    refresh();
+  });
+});
+document.querySelectorAll(".chips").forEach(function(g){
+  var key = g.dataset.group, single = g.hasAttribute("data-single");
+  g.querySelectorAll(".chip").forEach(function(c){
+    c.addEventListener("click", function(){
+      if (single) {
+        var was = c.classList.contains("on");
+        g.querySelectorAll(".chip").forEach(function(x){ x.classList.remove("on"); });
+        if (!was) c.classList.add("on");
+        state[key] = was ? "" : c.dataset.v;
+      } else {
+        c.classList.toggle("on");
+        state[key] = Array.prototype.map.call(g.querySelectorAll(".chip.on"), function(x){ return x.dataset.v; });
+      }
+      refresh();
+    });
+  });
+});
+
+function pick(a, seed){ return a[seed % a.length]; }
+function cap(s){ return s.charAt(0).toUpperCase() + s.slice(1); }
+
+var LINES = {
+  quality:  ["The craftsmanship is honestly next level. You can tell it was made by hand with real care.", "The quality is excellent. Every detail is clean and solid."],
+  sparkle:  ["The diamonds have crazy sparkle, even the small ones.", "It sparkles like crazy in any light."],
+  design:   ["It came out exactly how I pictured it.", "They took my idea and turned it into exactly what I wanted."],
+  comms:    ["Communication was great the whole way through and I always knew where things stood.", "They kept me updated at every step and answered every question fast."],
+  honest:   ["They explained my options honestly and never pressured me.", "No pressure at all. They walked me through everything and let me decide."],
+  fast:     ["It was finished faster than I expected.", "The turnaround was quick."],
+  shipping: ["Shipping was fast and it arrived safe and packaged nicely.", "It showed up quickly and well packaged."],
+  value:    ["The price was very fair for the quality.", "Great value for what you get."],
+  photos:   ["It looks even better in person than in the photos.", "The photos they sent matched exactly what I got."]
+};
+var OPEN = {
+  5: ["I just got my {item} from JS Jewelry and I'm really happy with it.", "Got my {item} from JS Jewelry and I couldn't be happier.", "JS Jewelry made my {item} and it turned out great."],
+  4: ["I got my {item} from JS Jewelry and I'm happy with it.", "Good experience getting my {item} made at JS Jewelry."],
+  3: ["I got my {item} from JS Jewelry."],
+  2: ["I got my {item} from JS Jewelry."],
+  1: ["I got my {item} from JS Jewelry."]
+};
+var MOMENT = {
+  exceeded: ["It's honestly better than I expected.", "It exceeded what I was expecting."],
+  loved: ["I loved it the second I opened the box.", "Loved it right away."],
+  yes: ["She said yes and she loves the ring!", "She said yes, and she can't stop looking at it."],
+  compliments: ["We're already getting compliments on it.", "It's already getting compliments."],
+  asexpected: ["It's exactly what I ordered.", "Exactly what I asked for."]
+};
+var REC = {
+  yes: ["I've already recommended them to friends.", "Already sending people their way."],
+  will: ["I'd definitely recommend JS Jewelry.", "Highly recommend."],
+  maybe: [""]
+};
+
+var variant = 0;
+function build(){
+  var s = variant, out = [];
+  out.push(pick(OPEN[state.stars], s).replace("{item}", state.item));
+  if (state.moment) out.push(pick(MOMENT[state.moment], s + 1));
+  state.liked.forEach(function(k, i){ out.push(pick(LINES[k], s + i)); });
+  var extra = $("extra").value.trim();
+  if (extra) out.push(/[.!?]$/.test(extra) ? cap(extra) : cap(extra) + ".");
+  if (state.rec && state.stars >= 3) { var r = pick(REC[state.rec], s); if (r) out.push(r); }
+  if (state.stars === 5 && state.rec !== "maybe") out.push(pick(["Thank you JS Jewelry!", "Thanks again, JS Jewelry!", "5 stars all day."], s));
+  return out.join(" ");
+}
+
+$("make").addEventListener("click", function(){
+  $("draft").value = build();
+  $("step1").style.display = "none"; $("step2").style.display = "block"; scrollTo(0,0);
+});
+$("again").addEventListener("click", function(){ variant++; $("draft").value = build(); });
+$("back").addEventListener("click", function(){ $("step2").style.display = "none"; $("step1").style.display = "block"; scrollTo(0,0); });
+
+function toast(t){ var e = $("toast"); e.textContent = t; e.classList.add("show"); setTimeout(function(){ e.classList.remove("show"); }, 2200); }
+function copy(text){
+  if (navigator.clipboard && window.isSecureContext) return navigator.clipboard.writeText(text);
+  var t = document.createElement("textarea"); t.value = text; document.body.appendChild(t); t.select();
+  try { document.execCommand("copy"); } catch(e) {} document.body.removeChild(t); return Promise.resolve();
+}
+$("post").addEventListener("click", function(){
+  var url = GOOGLE_REVIEW_URL || FALLBACK_URL;
+  copy($("draft").value).then(function(){ toast("Review copied. Paste it on Google"); }, function(){ toast("Hold on the text to copy it"); });
+  var w = window.open(url, "_blank");
+  if (!w) location.href = url;
+  setTimeout(function(){ $("step2").style.display = "none"; $("done").style.display = "block"; }, 1500);
+});
+</script>
+</body>
+</html>
