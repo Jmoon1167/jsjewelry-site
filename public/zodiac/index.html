@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>JS Dynasty Zodiac Collection: Octagon 3D Viewer</title>
+<meta name="description" content="JS Dynasty Zodiac Collection octagon pieces in 3D. Rotate, zoom and inspect the Rabbit, Tiger and Rat designs.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#050506">
+<link rel="icon" type="image/png" href="/favicon.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:title" content="JS Dynasty Zodiac Collection: 3D Viewer">
+<meta property="og:description" content="Rotate, zoom and inspect the octagon Rabbit, Tiger and Rat designs.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Jost:wght@300;400&display=swap" rel="stylesheet">
+<style>
+  :root{--ink:#050506;--bone:#e9e6df;--mute:#8d8a84;--line:rgba(233,230,223,.16);--display:"Cormorant Garamond",Georgia,serif;--body:"Jost",system-ui,sans-serif}
+  *{box-sizing:border-box}
+  html,body{height:100%;margin:0;background:var(--ink);color:var(--bone);font-family:var(--body);font-weight:300;overflow:hidden;-webkit-tap-highlight-color:transparent}
+  button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+  @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+  #stage{position:fixed;inset:0;background:radial-gradient(ellipse at 50% 46%,#17171a 0%,#0a0a0c 46%,#040405 100%)}
+  #stage canvas{display:block;width:100%;height:100%;touch-action:none;outline:none}
+  #loading{position:fixed;inset:0;display:grid;place-items:center;pointer-events:none;font-family:var(--display);font-size:15px;letter-spacing:.3em;text-transform:uppercase;color:var(--mute);transition:opacity .5s}
+  #loading.done{opacity:0}
+</style>
+<div id="stage"></div>
+<div id="loading">Loading model</div>
+
+<style>
+  header{position:fixed;top:0;left:0;right:0;padding:18px 16px 0;text-align:center;pointer-events:none}
+  header h1{margin:0;font-family:var(--display);font-weight:600;font-size:clamp(22px,5.4vw,34px);letter-spacing:.14em;line-height:1}
+  header p{margin:6px 0 0;font-family:var(--display);font-size:clamp(11px,2.9vw,14px);letter-spacing:.42em;text-transform:uppercase;color:var(--mute)}
+  .tabs{pointer-events:auto;display:inline-flex;margin-top:14px;border:1px solid var(--line);border-radius:999px;padding:3px;background:rgba(5,5,6,.55);backdrop-filter:blur(8px)}
+  .tabs button{padding:8px 18px;border-radius:999px;font-family:var(--display);font-size:16px;letter-spacing:.14em;text-transform:uppercase;color:var(--mute);transition:color .2s,background .2s}
+  .tabs button[aria-pressed=true]{background:var(--bone);color:#0a0a0c}
+</style>
+<header>
+  <h1>JS DYNASTY</h1>
+  <p>Zodiac Collection</p>
+  <div class="tabs" role="group" aria-label="Zodiac design">
+    <button data-coin="rabbit" aria-pressed="true">Rabbit</button>
+    <button data-coin="tiger" aria-pressed="false">Tiger</button>
+    <button data-coin="rat" aria-pressed="false">Rat</button>
+  </div>
+</header>
+
+<style>
+  footer{position:fixed;left:0;right:0;bottom:0;padding:0 14px calc(14px + env(safe-area-inset-bottom,0px));display:flex;flex-direction:column;align-items:center;gap:10px;pointer-events:none}
+  .views,.light{pointer-events:auto}
+  .views{display:flex;gap:6px;justify-content:center;width:100%;max-width:420px}
+  .views button{flex:1;min-width:0;padding:10px 4px;border:1px solid var(--line);border-radius:6px;font-size:11px;letter-spacing:.14em;text-transform:uppercase;background:rgba(5,5,6,.55);backdrop-filter:blur(8px);transition:border-color .2s,color .2s}
+  .views button:hover,.views button[aria-pressed=true]{border-color:var(--bone)}
+  .light{display:flex;align-items:center;gap:12px;width:min(340px,86vw);font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--mute)}
+  .light input{flex:1;accent-color:#e9e6df;height:28px}
+  .spec{margin:0;font-family:var(--display);font-size:clamp(11px,2.8vw,13px);letter-spacing:.2em;text-transform:uppercase;color:var(--mute);text-align:center;line-height:1.7}
+  .spec b{font-weight:500;color:var(--bone)}
+</style>
+<footer>
+  <div class="views" role="group" aria-label="View">
+    <button data-view="front">Front</button>
+    <button data-view="back">Back</button>
+    <button data-view="edge">Edge</button>
+    <button data-view="angle">Angle</button>
+    <button id="spin" aria-pressed="false">Spin</button>
+  </div>
+  <label class="light">Light <input id="light" type="range" min="-180" max="180" value="0" step="1" aria-label="Rotate studio light"></label>
+  <p class="spec"><b id="specname">Rabbit</b> &middot; Talisman Series &middot; Octagon 33 mm corner to corner<br>1 troy oz &middot; .999 silver &middot; Design preview, final relief set in CAD</p>
+</footer>
+
+<script type="importmap">
+{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}
+</script>
+<script type="module">
+import * as THREE from 'three';
+import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+import { DRACOLoader } from 'three/addons/loaders/DRACOLoader.js';
+import { RectAreaLightUniformsLib } from 'three/addons/lights/RectAreaLightUniformsLib.js';
+
+const COINS = ['rabbit', 'tiger', 'rat'];
+const stage = document.getElementById('stage');
+const loadingEl = document.getElementById('loading');
+
+// ---- renderer ----
+const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true, powerPreference: 'high-performance' });
+renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2.5));
+renderer.outputColorSpace = THREE.SRGBColorSpace;
+renderer.toneMapping = THREE.ACESFilmicToneMapping;
+renderer.toneMappingExposure = 1.0;
+stage.appendChild(renderer.domElement);
+
+const scene = new THREE.Scene();
+const camera = new THREE.PerspectiveCamera(24, 1, 0.05, 100);
+const controls = new OrbitControls(camera, renderer.domElement);
+controls.enableDamping = true; controls.dampingFactor = 0.08;
+controls.enablePan = false; controls.rotateSpeed = 0.8; controls.zoomSpeed = 0.9;
+controls.minDistance = 1.6; controls.maxDistance = 16;
+controls.autoRotateSpeed = 1.6;
+
+// ---- studio lighting: the same softboxes as the Blender scene (positions and sizes in metres, power in watts) ----
+// The coin lies in the XY plane facing +Z, as in the Blender face views. 1 unit = 16.5 mm.
+RectAreaLightUniformsLib.init();
+const U = 1 / 0.0165, GAIN = 0.11;
+const rig = new THREE.Group(); scene.add(rig);
+const BOXES = [
+  // name, position, width, height, watts
+  ['key',   [-0.10,  0.11, 0.13 ], 0.08, 0.08, 0.55],
+  ['fill',  [ 0.14, -0.05, 0.07 ], 0.10, 0.10, 0.12],
+  ['rim',   [ 0.07,  0.13, 0.025], 0.05, 0.05, 0.20],
+  ['top',   [ 0.09, -0.10, 0.24 ], 0.20, 0.08, 0.10],
+  ['front', [ 0.0,  -0.22, 0.10 ], 0.22, 0.04, 0.18],
+  ['left',  [-0.20, -0.12, 0.05 ], 0.12, 0.05, 0.18],
+  ['right', [ 0.20, -0.12, 0.05 ], 0.12, 0.05, 0.18],
+];
+function addBox(pos, w, h, watts) {
+  const l = new THREE.RectAreaLight(0xffffff, GAIN * watts / (w * h), w * U, h * U);
+  l.position.set(pos[0] * U, pos[1] * U, pos[2] * U); l.lookAt(0, 0, 0); rig.add(l);
+}
+for (const [, pos, w, h, watts] of BOXES) {
+  addBox(pos, w, h, watts);
+  addBox([-pos[0], pos[1], -pos[2]], w, h, watts);   // mirrored set lights the back face the same way
+}
+function buildStudio() {     // faint surround so nothing falls to pure black
+  const env = new THREE.Scene();
+  env.background = new THREE.Color(0.012, 0.012, 0.013);
+  const card = (dir, w, h, power) => {
+    const m = new THREE.Mesh(new THREE.PlaneGeometry(w, h), new THREE.MeshBasicMaterial({ color: new THREE.Color().setScalar(power), side: THREE.DoubleSide }));
+    m.position.copy(new THREE.Vector3(...dir).normalize().multiplyScalar(10)); m.lookAt(0, 0, 0); env.add(m);
+  };
+  card([0, 0, 1], 14, 14, 0.10); card([0, 0, -1], 14, 14, 0.10);
+  card([0, 1, 0.2], 16, 5, 0.5); card([0, -1, 0.2], 16, 5, 0.35);
+  card([-1, 0, 0.2], 5, 16, 0.4); card([1, 0, 0.2], 5, 16, 0.25);
+  const pmrem = new THREE.PMREMGenerator(renderer);
+  const tex = pmrem.fromScene(env, 0.02).texture;
+  pmrem.dispose();
+  return tex;
+}
+scene.environment = buildStudio();
+
+// ---- materials: antiqued silver, same recipe as the Cycles material ----
+const texLoader = new THREE.TextureLoader();
+const maxAniso = renderer.capabilities.getMaxAnisotropy();
+function tex(file, srgb) {
+  const t = texLoader.load(file, requestRender);
+  t.flipY = false; t.anisotropy = maxAniso;
+  t.colorSpace = srgb ? THREE.SRGBColorSpace : THREE.NoColorSpace;
+  return t;
+}
+const SILVER = new THREE.Color(0.93, 0.93, 0.945);
+function faceMaterial(name) {
+  const orm = tex(name + '_orm.jpg', false);
+  return new THREE.MeshStandardMaterial({ color: SILVER, metalness: 1, roughness: 1, map: tex(name + '_color.jpg', true), roughnessMap: orm, aoMap: orm, aoMapIntensity: 1 });
+}
+const bodyMaterial = new THREE.MeshStandardMaterial({ color: SILVER, metalness: 1, roughness: 0.30 });
+
+// ---- models exported from Blender (GLB, Draco) ----
+const draco = new DRACOLoader(); draco.setDecoderPath('./'); draco.setDecoderConfig({ type: 'js' });
+const gltf = new GLTFLoader(); gltf.setDRACOLoader(draco);
+const loadMesh = (file, material) => new Promise((res, rej) => gltf.load(file, g => {
+  let mesh; g.scene.traverse(o => { if (o.isMesh) mesh = o; });
+  mesh.material = material; mesh.updateMatrixWorld(true); mesh.removeFromParent();
+  mesh.geometry.applyMatrix4(mesh.matrixWorld); mesh.position.set(0, 0, 0); mesh.rotation.set(0, 0, 0); mesh.scale.set(1, 1, 1);
+  res(mesh);
+}, undefined, rej));
+
+const coin = new THREE.Group();          // Blender Z-up -> coin faces the camera
+coin.rotation.x = Math.PI / 2; coin.scale.setScalar(100 / 1.65);   // corner radius 16.5 mm -> 1 unit
+scene.add(coin);
+const fronts = {}; let current = null;
+
+async function showCoin(name) {
+  if (!COINS.includes(name)) name = 'rabbit';
+  document.querySelectorAll('[data-coin]').forEach(b => b.setAttribute('aria-pressed', b.dataset.coin === name));
+  document.getElementById('specname').textContent = name[0].toUpperCase() + name.slice(1);
+  if (!fronts[name]) {
+    loadingEl.classList.remove('done');
+    fronts[name] = loadMesh(name + '_front.glb', faceMaterial(name + '_front'));
+  }
+  const want = name; current = name;
+  const mesh = await fronts[name];
+  if (current !== want) return;
+  for (const k of COINS) if (fronts[k]) fronts[k].then(m => { m.visible = (k === current); });
+  if (!mesh.parent) coin.add(mesh);
+  loadingEl.classList.add('done');
+  if (location.hash.slice(1) !== name) history.replaceState(null, '', '#' + name);
+  requestRender();
+}
+
+// ---- camera presets ----
+const VIEWS = { front: [0, 0, 1], back: [0, 0, -1], edge: [0, -1, 0.13], angle: [0.0, -0.72, 0.69] };
+let fitDist = 6, tween = null;
+function fit() {
+  const w = stage.clientWidth, h = stage.clientHeight;
+  renderer.setSize(w, h, false); camera.aspect = w / h;
+  const vfov = THREE.MathUtils.degToRad(camera.fov);
+  const hfov = 2 * Math.atan(Math.tan(vfov / 2) * camera.aspect);
+  const usable = Math.min(1, (h - 270) / h + 0.42);                 // leave room for header and controls on phones
+  fitDist = 1.16 / Math.min(Math.tan(vfov / 2) * Math.max(usable, 0.55), Math.tan(hfov / 2));
+  camera.updateProjectionMatrix(); requestRender();
+}
+function goView(name, instant) {
+  const dir = new THREE.Vector3(...VIEWS[name]).normalize();
+  const to = dir.multiplyScalar(fitDist);
+  if (instant) { camera.position.copy(to); camera.up.set(0, 1, 0); controls.target.set(0, 0, 0); controls.update(); requestRender(); return; }
+  const fromDir = camera.position.clone().normalize(), fromLen = camera.position.length();
+  tween = { t0: performance.now(), fromDir, toDir: to.clone().normalize(), fromLen, toLen: to.length() };
+  requestRender();
+}
+function stepTween(now) {
+  if (!tween) return false;
+  let k = Math.min(1, (now - tween.t0) / 650); const e = k * k * (3 - 2 * k);
+  let d = tween.fromDir.clone().lerp(tween.toDir, e);
+  if (d.lengthSq() < 1e-4) d.set(Math.sin(e * Math.PI), 0, Math.cos(e * Math.PI) * (tween.fromDir.z >= 0 ? 1 : -1));   // straight flip front <-> back
+  camera.position.copy(d.normalize().multiplyScalar(THREE.MathUtils.lerp(tween.fromLen, tween.toLen, e)));
+  camera.lookAt(0, 0, 0);
+  if (k >= 1) tween = null;
+  return true;
+}
+
+// ---- render on demand ----
+let needs = true;
+function requestRender() { needs = true; }
+controls.addEventListener('change', requestRender);
+controls.addEventListener('start', () => { tween = null; });
+function frame(now) {
+  requestAnimationFrame(frame);
+  const tw = stepTween(now);
+  const moved = controls.update();
+  if (needs || tw || moved || controls.autoRotate) { needs = false; renderer.render(scene, camera); }
+}
+
+// ---- UI ----
+document.querySelectorAll('[data-coin]').forEach(b => b.addEventListener('click', () => showCoin(b.dataset.coin)));
+document.querySelectorAll('[data-view]').forEach(b => b.addEventListener('click', () => goView(b.dataset.view)));
+const spinBtn = document.getElementById('spin');
+spinBtn.addEventListener('click', () => { controls.autoRotate = !controls.autoRotate; spinBtn.setAttribute('aria-pressed', controls.autoRotate); requestRender(); });
+document.getElementById('light').addEventListener('input', e => {
+  const a = THREE.MathUtils.degToRad(+e.target.value);
+  rig.rotation.z = a; scene.environmentRotation.z = a; requestRender();
+});
+addEventListener('resize', fit);
+addEventListener('hashchange', () => showCoin(location.hash.slice(1)));
+
+fit(); goView('front', true);
+const backMaterial = faceMaterial('back'); backMaterial.side = THREE.BackSide;   // back relief is wound inward in the export
+Promise.all([loadMesh('back.glb', backMaterial), loadMesh('body.glb', bodyMaterial)])
+  .then(([back, body]) => { coin.add(back, body); requestRender(); })
+  .catch(err => { loadingEl.textContent = 'Model could not load'; console.error(err); });
+showCoin(location.hash.slice(1) || 'rabbit').catch(err => { loadingEl.textContent = 'Model could not load'; console.error(err); });
+requestAnimationFrame(frame);
+</script>
+</body>
+</html>
