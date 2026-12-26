@@ -61,6 +61,7 @@
   .light input{flex:1;accent-color:#e9e6df;height:28px}
   .spec{margin:0;font-family:var(--display);font-size:clamp(11px,2.8vw,13px);letter-spacing:.2em;text-transform:uppercase;color:var(--mute);text-align:center;line-height:1.7}
   .spec b{font-weight:500;color:var(--bone)}
+  @media (max-height:520px){header{padding-top:8px}header h1{font-size:18px}header p,.spec,.light{display:none}.tabs{margin-top:6px}.tabs button{padding:5px 14px;font-size:13px}footer{padding-bottom:8px}.views button{padding:7px 4px}}
 </style>
 <footer>
   <div class="views" role="group" aria-label="View">
@@ -89,7 +90,9 @@ const stage = document.getElementById('stage');
 const loadingEl = document.getElementById('loading');
 
 // ---- renderer ----
-const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true, powerPreference: 'high-performance' });
+let renderer;
+try { renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true, powerPreference: 'high-performance' }); }
+catch (err) { loadingEl.textContent = '3D view is not available in this browser'; throw err; }
 renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2.5));
 renderer.outputColorSpace = THREE.SRGBColorSpace;
 renderer.toneMapping = THREE.ACESFilmicToneMapping;
@@ -101,7 +104,6 @@ const camera = new THREE.PerspectiveCamera(24, 1, 0.05, 100);
 const controls = new OrbitControls(camera, renderer.domElement);
 controls.enableDamping = true; controls.dampingFactor = 0.08;
 controls.enablePan = false; controls.rotateSpeed = 0.8; controls.zoomSpeed = 0.9;
-controls.minDistance = 1.6; controls.maxDistance = 16;
 controls.autoRotateSpeed = 1.6;
 
 // ---- studio lighting: the same softboxes as the Blender scene (positions and sizes in metres, power in watts) ----
@@ -199,10 +201,14 @@ let fitDist = 6, tween = null;
 function fit() {
   const w = stage.clientWidth, h = stage.clientHeight;
   renderer.setSize(w, h, false); camera.aspect = w / h;
+  // keep the piece in the clear area between the header and the controls
+  const top = document.querySelector('header').getBoundingClientRect().bottom;
+  const bottom = document.querySelector('footer').getBoundingClientRect().top;
+  const clear = Math.max(bottom - top, h * 0.3);
+  camera.setViewOffset(w, h, 0, -Math.round((top + bottom) / 2 - h / 2), w, h);
   const vfov = THREE.MathUtils.degToRad(camera.fov);
-  const hfov = 2 * Math.atan(Math.tan(vfov / 2) * camera.aspect);
-  const usable = Math.min(1, (h - 270) / h + 0.42);                 // leave room for header and controls on phones
-  fitDist = 1.16 / Math.min(Math.tan(vfov / 2) * Math.max(usable, 0.55), Math.tan(hfov / 2));
+  fitDist = 1.12 * h / (Math.tan(vfov / 2) * Math.min(clear, w) * 0.94);
+  controls.minDistance = fitDist * 0.22; controls.maxDistance = fitDist * 2.2;
   camera.updateProjectionMatrix(); requestRender();
 }
 function goView(name, instant) {
@@ -245,7 +251,7 @@ document.getElementById('light').addEventListener('input', e => {
   const a = THREE.MathUtils.degToRad(+e.target.value);
   rig.rotation.z = a; scene.environmentRotation.z = a; requestRender();
 });
-addEventListener('resize', fit);
+addEventListener('resize', () => { const k = camera.position.length() / fitDist; fit(); camera.position.setLength(fitDist * k); controls.update(); });
 addEventListener('hashchange', () => showCoin(location.hash.slice(1)));
 
 fit(); goView('front', true);
