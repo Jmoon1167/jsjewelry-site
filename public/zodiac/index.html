@@ -2,198 +2,219 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<title>JS Dynasty Zodiac Collection: Octagon 3D Viewer</title>
-<meta name="description" content="JS Dynasty Zodiac Collection octagon pieces in 3D. Rotate, zoom and inspect the Snake design.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>JS Dynasty Zodiac Collection · Silver Talismans in 3D · JS Jewelry</title>
+<meta name="description" content="Twelve zodiac animals as octagon talismans, one troy ounce of .999 fine silver each. Turn the Snake in 3D.">
 <meta name="robots" content="noindex">
-<meta name="theme-color" content="#050506">
+<link rel="canonical" href="https://jsjewelry.online/zodiac/">
+<meta name="theme-color" content="#000000">
 <link rel="icon" type="image/png" href="/favicon.png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <meta property="og:type" content="website">
-<meta property="og:title" content="JS Dynasty Zodiac Collection: 3D Viewer">
-<meta property="og:description" content="Rotate, zoom and inspect the octagon Snake design.">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta property="og:site_name" content="JS Jewelry">
+<meta property="og:title" content="JS Dynasty Zodiac Collection · Silver Talismans in 3D · JS Jewelry">
+<meta property="og:description" content="Twelve zodiac animals as octagon talismans, one troy ounce of .999 fine silver each. Turn the Snake in 3D.">
+<meta property="og:url" content="https://jsjewelry.online/zodiac/">
+<meta property="og:image" content="https://jsjewelry.online/media/holiday-opener-poster.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"JewelryStore","name":"JS Jewelry","url":"https://jsjewelry.online/","image":"https://jsjewelry.online/media/holiday-opener-poster.jpg","logo":"https://jsjewelry.online/icon-512.png","telephone":"+1-747-289-8808","email":"jmoon1167@gmail.com","address":{"@type":"PostalAddress","streetAddress":"9200 Bolsa Ave, Asian Garden Mall","addressLocality":"Westminster","addressRegion":"CA","postalCode":"92683","addressCountry":"US"},"sameAs":["https://www.instagram.com/jsjewelryoc/"],"priceRange":"$$"}
+</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Jost:wght@300;400&display=swap" rel="stylesheet">
-<style>
-  :root{--ink:#050506;--bone:#e9e6df;--mute:#8d8a84;--line:rgba(233,230,223,.16);--display:"Cormorant Garamond",Georgia,serif;--body:"Jost",system-ui,sans-serif}
-  *{box-sizing:border-box}
-  html,body{height:100%;margin:0;background:var(--ink);color:var(--bone);font-family:var(--body);font-weight:300;overflow:hidden;-webkit-tap-highlight-color:transparent}
-  button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
-  @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
-</style>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300&family=Jost:wght@300;400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/site.css">
 </head>
 <body>
+<a class="holiday-bar" href="/holiday/"><b>Holiday Engagement Set</b> · 3 rings, one price: $2,800 · <span class="go">See the offer →</span></a>
 
-<style>
-  #stage{position:fixed;inset:0;background:radial-gradient(ellipse at 50% 46%,#17171a 0%,#0a0a0c 46%,#040405 100%)}
-  #stage canvas{display:block;width:100%;height:100%;touch-action:none;outline:none}
-  #loading{position:fixed;inset:0;display:grid;place-items:center;pointer-events:none;font-family:var(--display);font-size:15px;letter-spacing:.3em;text-transform:uppercase;color:var(--mute);transition:opacity .5s}
-  #loading.done{opacity:0}
-</style>
-<div id="stage"></div>
-<div id="loading">Loading model</div>
-
-<style>
-  header{position:fixed;top:0;left:0;right:0;padding:18px 16px 0;text-align:center;pointer-events:none}
-  header h1{margin:0;font-family:var(--display);font-weight:600;font-size:clamp(22px,5.4vw,34px);letter-spacing:.14em;line-height:1}
-  header p{margin:6px 0 0;font-family:var(--display);font-size:clamp(11px,2.9vw,14px);letter-spacing:.42em;text-transform:uppercase;color:var(--mute)}
-  .tabs{pointer-events:auto;display:inline-flex;margin-top:14px;border:1px solid var(--line);border-radius:999px;padding:3px;background:rgba(5,5,6,.55);backdrop-filter:blur(8px)}
-  .tabs button{padding:8px 18px;border-radius:999px;font-family:var(--display);font-size:16px;letter-spacing:.14em;text-transform:uppercase;color:var(--mute);transition:color .2s,background .2s}
-  .tabs button[aria-pressed=true]{background:var(--bone);color:#0a0a0c}
-  .home{position:fixed;mix-blend-mode:screen;top:8px;left:14px;padding:6px 8px;line-height:0}
-  .home img{width:auto;height:clamp(40px,6.4vw,62px)}
-  .home:focus-visible{outline:1px solid #D9B45F}
-  @media (max-width:480px){.home{left:6px}}
-  @media (max-height:520px){.home{top:2px}.home img{height:36px}}
-  @media (max-width:480px){.tabs button{padding:8px 12px;font-size:14px;letter-spacing:.1em}}
-</style>
 <header>
-  <h1>JS DYNASTY</h1>
-  <p>Zodiac Collection</p>
-  <div class="tabs" role="group" aria-label="Zodiac design">
-    <button data-coin="snake" aria-pressed="true">Snake</button>
+  <div class="wrap nav">
+    <a class="brand" href="/" aria-label="JS Jewelry home">
+      <img class="brand-mark" src="/img/logo-mark.png" width="320" height="243" alt="">
+      <span class="brand-word">Jewelry</span>
+    </a>
+    <ul>
+      <li><a class="link" href="/holiday/">Holiday Set</a></li>
+      <li><a class="link" href="/engagement/">Engagement</a></li>
+      <li><a class="link" href="https://design.jsjewelry.online/">Design a Ring</a></li>
+      <li><a class="link" href="/shop/">Ready to Ship</a></li>
+      <li><a class="link" href="/custom/">Custom</a></li>
+      <li><a class="link" href="/grillz/">Grillz</a></li>
+      <li><a class="link on" href="/zodiac/" aria-current="page">Zodiac</a></li>
+      <li><a class="link" href="/about/">About</a></li>
+    </ul>
+    <div class="nav-r">
+      <a class="link" href="/about/#visit">Visit</a>
+      <button class="menu-btn" type="button" aria-expanded="false" aria-controls="mnav" aria-label="Open menu"><span></span><span></span></button>
+    </div>
   </div>
+  <nav class="mnav" id="mnav" hidden>
+    <a href="/">Home</a>
+    <a href="/holiday/">Holiday Set</a>
+    <a href="/engagement/">Engagement</a>
+    <a href="https://design.jsjewelry.online/">Design a Ring</a>
+    <a href="/shop/">Ready to Ship</a>
+    <a href="/custom/">Custom</a>
+    <a href="/grillz/">Grillz</a>
+    <a href="/zodiac/" aria-current="page">Zodiac</a>
+    <a href="/about/">About</a>
+    <div class="mnav-foot">
+      <a class="btn" href="/about/#consult">Book a consultation</a>
+      <a href="tel:+17472898808">(747) 289-8808</a>
+    </div>
+  </nav>
 </header>
-<a class="home" href="/" aria-label="JS Jewelry home"><img src="/img/logo-mark.png" width="320" height="243" alt="JS Jewelry"></a>
 
-<style>
-  footer{position:fixed;left:0;right:0;bottom:0;padding:0 14px calc(14px + env(safe-area-inset-bottom,0px));display:flex;flex-direction:column;align-items:center;gap:10px;pointer-events:none}
-  .views,.light{pointer-events:auto}
-  .views{display:flex;gap:6px;justify-content:center;width:100%;max-width:420px}
-  .views button{flex:1;min-width:0;padding:10px 4px;border:1px solid var(--line);border-radius:6px;font-size:11px;letter-spacing:.14em;text-transform:uppercase;background:rgba(5,5,6,.55);backdrop-filter:blur(8px);transition:border-color .2s,color .2s}
-  .views button:hover,.views button[aria-pressed=true]{border-color:var(--bone)}
-  .light{display:flex;align-items:center;gap:12px;width:min(340px,86vw);font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--mute)}
-  .light input{flex:1;accent-color:#e9e6df;height:28px}
-  .spec{margin:0;font-family:var(--display);font-size:clamp(11px,2.8vw,13px);letter-spacing:.2em;text-transform:uppercase;color:var(--mute);text-align:center;line-height:1.7}
-  .spec b{font-weight:500;color:var(--bone)}
-  @media (max-height:520px){header{padding-top:8px}header h1{font-size:18px}header p,.spec,.light{display:none}.tabs{margin-top:6px}.tabs button{padding:5px 14px;font-size:13px}footer{padding-bottom:8px}.views button{padding:7px 4px}}
-</style>
-<footer>
-  <div class="views" role="group" aria-label="View">
-    <button data-view="front">Front</button>
-    <button data-view="back">Back</button>
-    <button data-view="edge">Edge</button>
-    <button data-view="angle">Angle</button>
-    <button id="spin" aria-pressed="false">Spin</button>
+<main>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@400&text=%E9%BC%A0%E7%89%9B%E8%99%8E%E5%85%94%E9%BE%8D%E8%9B%87%E9%A6%AC%E7%BE%8A%E7%8C%B4%E9%9B%9E%E7%8B%97%E8%B1%AC&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/zodiac/zodiac.css">
+<script>
+// The moving introduction needs 3D and is skipped for visitors who ask for less motion; they get the still pictures instead.
+(function(){var ok=false;try{ok=!!document.createElement('canvas').getContext('webgl2')}catch(e){}
+  if(ok&&!matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('live');
+  if(/^#(rat|ox|tiger|rabbit|dragon|snake|horse|goat|monkey|rooster|dog|pig)$/.test(location.hash))document.documentElement.classList.add('viewing');})();
+</script>
+
+  <div class="tale" id="tale">
+    <div class="scenes">
+      <div class="coin3d" id="coin3d" aria-hidden="true"></div>
+      <div class="scrim" aria-hidden="true"></div>
+
+      <div class="scene on">
+        <div class="wrap">
+          <div class="say">
+            <div class="eyebrow"><span class="bar"></span><span class="mark">JS Dynasty · Zodiac Collection</span></div>
+            <h1>Twelve animals, <em>one ounce of silver each</em></h1>
+            <p>We’re making the whole zodiac as octagon talismans in .999 fine silver. The Snake is first.</p>
+            <div class="cta"><a class="btn" href="#snake" data-open>Turn the coin</a><span class="mark cue">or scroll</span></div>
+          </div>
+          <img class="still" src="/zodiac/stills/angle.webp" width="1000" height="1000" alt="Silver octagon talisman with a snake’s head in high relief, seen at an angle">
+        </div>
+      </div>
+
+      <div class="scene">
+        <div class="wrap">
+          <div class="say">
+            <span class="mark">The front</span>
+            <h2>Every scale <em>stands up</em></h2>
+            <p>The snake looks straight at you, in high relief from the clouds to the tip of the tongue. Tilt it and the light runs from scale to scale.</p>
+          </div>
+          <img class="still" loading="lazy" src="/zodiac/stills/front.webp" width="1000" height="1000" alt="Front of the Snake talisman">
+        </div>
+      </div>
+
+      <div class="scene">
+        <div class="wrap">
+          <div class="say">
+            <span class="mark">The back</span>
+            <h2>Then turn <em>it over</em></h2>
+            <p>The back is sculpted too. The snake rests on a rock beside a lotus, with blossoms overhead and mountains behind.</p>
+          </div>
+          <img class="still" loading="lazy" src="/zodiac/stills/back.webp" width="1000" height="1000" alt="Back of the Snake talisman with the JS monogram, a resting snake, blossoms and mountains">
+        </div>
+      </div>
+
+      <div class="scene">
+        <div class="wrap">
+          <div class="say">
+            <span class="mark">The silver</span>
+            <h2>Eight sides, <em>one troy ounce</em></h2>
+            <dl>
+              <div><dt class="mark">Silver</dt><dd>.999 fine</dd></div>
+              <div><dt class="mark">Weight</dt><dd>1 troy oz</dd></div>
+              <div><dt class="mark">Width</dt><dd>33 mm, corner to corner</dd></div>
+              <div><dt class="mark">Relief</dt><dd>High front, medium back</dd></div>
+            </dl>
+          </div>
+          <img class="still" loading="lazy" src="/zodiac/stills/edge.webp" width="1000" height="1000" alt="The Snake talisman seen from its edge">
+        </div>
+      </div>
+    </div>
   </div>
-  <label class="light">Light <input id="light" type="range" min="-180" max="180" value="0" step="1" aria-label="Rotate studio light"></label>
-  <p class="spec"><b id="specname">Snake</b> &middot; Talisman Series &middot; Octagon 33 mm corner to corner<br>1 troy oz &middot; .999 silver &middot; Design preview, final relief set in CAD</p>
-</footer>
+
+  <section class="twelve" id="twelve">
+    <div class="wrap">
+      <div class="sec-head"><div><h2>The Snake is first. <em>Eleven more are on the way.</em></h2>
+        <p>We’re sculpting the others now, and each one joins this page when it’s ready.</p></div></div>
+      <ul id="animals"></ul>
+      <div class="closing">
+        <a class="btn" href="#snake" data-open>Turn the Snake in 3D</a>
+        <span class="mark">Design preview, final relief set in CAD</span>
+      </div>
+    </div>
+  </section>
+
+  <div class="viewer" id="viewer" role="dialog" aria-modal="true" aria-label="3D viewer">
+    <div class="canvas" id="stage"></div>
+    <div class="loading" id="loading">Loading model</div>
+    <div class="vhead">
+      <a class="home" href="/" aria-label="JS Jewelry home"><img src="/img/logo-mark.png" width="320" height="243" alt="JS Jewelry"></a>
+      <button class="close" id="close" type="button">Close</button>
+      <p class="vname">JS Dynasty</p>
+      <p class="vsub">Zodiac Collection</p>
+      <div class="tabs" role="group" aria-label="Zodiac design"></div>
+    </div>
+    <div class="vfoot">
+      <div class="views" role="group" aria-label="View">
+        <button type="button" data-view="front">Front</button>
+        <button type="button" data-view="back">Back</button>
+        <button type="button" data-view="edge">Edge</button>
+        <button type="button" data-view="angle">Angle</button>
+        <button type="button" id="spin" aria-pressed="false">Spin</button>
+      </div>
+      <label class="light">Light <input id="light" type="range" min="-180" max="180" value="0" step="1" aria-label="Rotate studio light"></label>
+      <p class="spec"><b id="specname">Snake</b> &middot; Talisman Series &middot; Octagon 33 mm corner to corner<br>1 troy oz &middot; .999 silver &middot; Design preview, final relief set in CAD</p>
+    </div>
+  </div>
 
 <script type="importmap">
 {"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}
 </script>
-<script type="module">
-import * as THREE from 'three';
-import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
-import { loadSilverCoin } from './silver.js';
+<script type="module" src="/zodiac/zodiac.js"></script>
+</main>
 
-const COINS = ['snake'];   // each coin is a folder of the same name; the first one shows by default
-const stage = document.getElementById('stage');
-const loadingEl = document.getElementById('loading');
+<footer>
+  <div class="wrap">
+    <div class="foot">
+      <div>
+        <img class="logo-full" loading="lazy" src="/img/logo-full.png" width="640" height="573" alt="JS Jewelry">
+        <p style="color:#96928A;font-size:14px;max-width:34ch;margin-top:20px">Custom fine jewelry and diamond setting, made in Orange County, California. Free insured next-day shipping in the U.S., and worldwide shipping.</p>
+        <ul style="margin-top:22px">
+          <li><a href="tel:+17472898808">(747) 289-8808</a></li>
+          <li><a href="mailto:jmoon1167@gmail.com">jmoon1167@gmail.com</a></li>
+          <li><a href="https://www.instagram.com/jsjewelryoc/" target="_blank" rel="noopener">@jsjewelryoc</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4 class="mark">Work</h4>
+        <ul>
+          <li><a href="/holiday/">Holiday Engagement Set</a></li>
+          <li><a href="/engagement/">Engagement &amp; bands</a></li>
+          <li><a href="/shop/">Ready to ship</a></li>
+          <li><a href="/custom/">Custom work</a></li>
+          <li><a href="/grillz/">Grillz</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4 class="mark">Info</h4>
+        <ul>
+          <li><a href="/about/#story">Our story</a></li>
+          <li><a href="/custom/#commission">How commissions work</a></li>
+          <li><a href="/about/#consult">Book a consultation</a></li>
+          <li><a href="/custom/#deposits">Deposits &amp; payment</a></li>
+          <li><a href="/about/#shipping">Shipping</a></li>
+          <li><a href="/about/#visit">Visit the store</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot-btm">
+      <span class="mark">© 2026 JS Jewelry</span>
+      <span class="mark">jsjewelry.online</span>
+    </div>
+  </div>
+</footer>
 
-// ---- renderer ----
-let renderer;
-try { renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true, powerPreference: 'high-performance' }); }
-catch (err) { loadingEl.textContent = '3D view is not available in this browser'; throw err; }
-renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2.5));
-renderer.outputColorSpace = THREE.SRGBColorSpace;
-renderer.toneMapping = THREE.ACESFilmicToneMapping;
-renderer.toneMappingExposure = 1.0;
-stage.appendChild(renderer.domElement);
-
-const scene = new THREE.Scene();
-const camera = new THREE.PerspectiveCamera(24, 1, 0.05, 100);
-const controls = new OrbitControls(camera, renderer.domElement);
-controls.enableDamping = true; controls.dampingFactor = 0.08;
-controls.enablePan = false; controls.rotateSpeed = 0.8; controls.zoomSpeed = 0.9;
-controls.autoRotateSpeed = 1.6;
-
-// ---- coins: true-size models, finish and studio light in silver.js ----
-const loads = {}; let current = null;
-let lightAngle = 0; const silver = {};
-async function loadSilver(name) {
-  const s = await loadSilverCoin(renderer, './' + name + '/', requestRender);
-  silver[name] = s; s.setLight(lightAngle); return s.group;
-}
-
-async function showCoin(name) {
-  if (!COINS.includes(name)) name = COINS[0];
-  document.querySelectorAll('[data-coin]').forEach(b => b.setAttribute('aria-pressed', b.dataset.coin === name));
-  document.getElementById('specname').textContent = name[0].toUpperCase() + name.slice(1);
-  if (!loads[name]) { loadingEl.classList.remove('done'); loads[name] = loadSilver(name); }
-  const want = name; current = name;
-  const mesh = await loads[name];
-  if (current !== want) return;
-  for (const k of COINS) if (loads[k]) loads[k].then(m => { m.visible = (k === current); });
-  if (!mesh.parent) scene.add(mesh);
-  loadingEl.classList.add('done');
-  if (location.hash.slice(1) !== name) history.replaceState(null, '', '#' + name);
-  requestRender();
-}
-
-// ---- camera presets ----
-const VIEWS = { front: [0, 0, 1], back: [0, 0, -1], edge: [0, -1, 0.13], angle: [0.0, -0.72, 0.69] };
-let fitDist = 6, tween = null;
-function fit() {
-  const w = stage.clientWidth, h = stage.clientHeight;
-  renderer.setSize(w, h, false); camera.aspect = w / h;
-  // keep the piece in the clear area between the header and the controls
-  const top = document.querySelector('header').getBoundingClientRect().bottom;
-  const bottom = document.querySelector('footer').getBoundingClientRect().top;
-  const clear = Math.max(bottom - top, h * 0.3);
-  camera.setViewOffset(w, h, 0, -Math.round((top + bottom) / 2 - h / 2), w, h);
-  const vfov = THREE.MathUtils.degToRad(camera.fov);
-  fitDist = 1.12 * h / (Math.tan(vfov / 2) * Math.min(clear, w) * 0.94);
-  controls.minDistance = fitDist * 0.22; controls.maxDistance = fitDist * 2.2;
-  camera.updateProjectionMatrix(); requestRender();
-}
-function goView(name, instant) {
-  const dir = new THREE.Vector3(...VIEWS[name]).normalize();
-  const to = dir.multiplyScalar(fitDist);
-  if (instant) { camera.position.copy(to); camera.up.set(0, 1, 0); controls.target.set(0, 0, 0); controls.update(); requestRender(); return; }
-  const fromDir = camera.position.clone().normalize(), fromLen = camera.position.length();
-  tween = { t0: performance.now(), fromDir, toDir: to.clone().normalize(), fromLen, toLen: to.length() };
-  requestRender();
-}
-function stepTween(now) {
-  if (!tween) return false;
-  let k = Math.min(1, (now - tween.t0) / 650); const e = k * k * (3 - 2 * k);
-  let d = tween.fromDir.clone().lerp(tween.toDir, e);
-  if (d.lengthSq() < 1e-4) d.set(Math.sin(e * Math.PI), 0, Math.cos(e * Math.PI) * (tween.fromDir.z >= 0 ? 1 : -1));   // straight flip front <-> back
-  camera.position.copy(d.normalize().multiplyScalar(THREE.MathUtils.lerp(tween.fromLen, tween.toLen, e)));
-  camera.lookAt(0, 0, 0);
-  if (k >= 1) tween = null;
-  return true;
-}
-
-// ---- render on demand ----
-let needs = true;
-function requestRender() { needs = true; }
-controls.addEventListener('change', requestRender);
-controls.addEventListener('start', () => { tween = null; });
-function frame(now) {
-  requestAnimationFrame(frame);
-  const tw = stepTween(now);
-  const moved = controls.update();
-  if (needs || tw || moved || controls.autoRotate) { needs = false; renderer.render(scene, camera); }
-}
-
-// ---- UI ----
-document.querySelectorAll('[data-coin]').forEach(b => b.addEventListener('click', () => showCoin(b.dataset.coin)));
-document.querySelectorAll('[data-view]').forEach(b => b.addEventListener('click', () => goView(b.dataset.view)));
-const spinBtn = document.getElementById('spin');
-spinBtn.addEventListener('click', () => { controls.autoRotate = !controls.autoRotate; spinBtn.setAttribute('aria-pressed', controls.autoRotate); requestRender(); });
-document.getElementById('light').addEventListener('input', e => {
-  const a = THREE.MathUtils.degToRad(+e.target.value);
-  lightAngle = a; Object.values(silver).forEach(s => s.setLight(a)); requestRender();
-});
-addEventListener('resize', () => { const k = camera.position.length() / fitDist; fit(); camera.position.setLength(fitDist * k); controls.update(); });
-addEventListener('hashchange', () => showCoin(location.hash.slice(1)));
-
-fit(); goView('front', true);
-showCoin(location.hash.slice(1)).catch(err => { loadingEl.textContent = 'Model could not load'; console.error(err); });
-requestAnimationFrame(frame);
-</script>
+<script src="/js/site.js" defer></script>
 </body>
 </html>

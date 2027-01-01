@@ -32,15 +32,16 @@ def img(name, alt, w, h, cls="", lazy=True):
     return f'<img{c}{l} src="/img/{name}" width="{w}" height="{h}" alt="{alt}">'
 
 
-def head(title, desc, path, og=OG_DEFAULT):
+def head(title, desc, path, og=OG_DEFAULT, robots=""):
     url = SITE + path
+    rb = f'\n<meta name="robots" content="{robots}">' if robots else ""
     return f"""<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{title}</title>
-<meta name="description" content="{desc}">
+<meta name="description" content="{desc}">{rb}
 <link rel="canonical" href="{url}">
 <meta name="theme-color" content="#000000">
 <link rel="icon" type="image/png" href="/favicon.png">
@@ -732,6 +733,14 @@ def about():
             + header("/about/") + body + FOOTER)
 
 
+def zodiac():
+    with open(os.path.join(os.path.dirname(__file__), "zodiac.html")) as f:
+        body = f.read()
+    return (head("JS Dynasty Zodiac Collection · Silver Talismans in 3D · JS Jewelry",
+                 "Twelve zodiac animals as octagon talismans, one troy ounce of .999 fine silver each. Turn the Snake in 3D.", "/zodiac/", robots="noindex")
+            + header("/zodiac/") + body + FOOTER)
+
+
 def notfound():
     body = page_head("Page not found", "This piece <em>isn't here.</em>",
                      "The page you were looking for has moved. Try one of these instead.") + """
@@ -751,6 +760,7 @@ PAGES = {
     "custom/index.html": custom,
     "grillz/index.html": grillz,
     "about/index.html": about,
+    "zodiac/index.html": zodiac,
 }
 
 if __name__ == "__main__":

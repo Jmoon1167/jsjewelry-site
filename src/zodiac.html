@@ -1,0 +1,105 @@
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@400&text=%E9%BC%A0%E7%89%9B%E8%99%8E%E5%85%94%E9%BE%8D%E8%9B%87%E9%A6%AC%E7%BE%8A%E7%8C%B4%E9%9B%9E%E7%8B%97%E8%B1%AC&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/zodiac/zodiac.css">
+<script>
+// The moving introduction needs 3D and is skipped for visitors who ask for less motion; they get the still pictures instead.
+(function(){var ok=false;try{ok=!!document.createElement('canvas').getContext('webgl2')}catch(e){}
+  if(ok&&!matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('live');
+  if(/^#(rat|ox|tiger|rabbit|dragon|snake|horse|goat|monkey|rooster|dog|pig)$/.test(location.hash))document.documentElement.classList.add('viewing');})();
+</script>
+
+  <div class="tale" id="tale">
+    <div class="scenes">
+      <div class="coin3d" id="coin3d" aria-hidden="true"></div>
+      <div class="scrim" aria-hidden="true"></div>
+
+      <div class="scene on">
+        <div class="wrap">
+          <div class="say">
+            <div class="eyebrow"><span class="bar"></span><span class="mark">JS Dynasty · Zodiac Collection</span></div>
+            <h1>Twelve animals, <em>one ounce of silver each</em></h1>
+            <p>We’re making the whole zodiac as octagon talismans in .999 fine silver. The Snake is first.</p>
+            <div class="cta"><a class="btn" href="#snake" data-open>Turn the coin</a><span class="mark cue">or scroll</span></div>
+          </div>
+          <img class="still" src="/zodiac/stills/angle.webp" width="1000" height="1000" alt="Silver octagon talisman with a snake’s head in high relief, seen at an angle">
+        </div>
+      </div>
+
+      <div class="scene">
+        <div class="wrap">
+          <div class="say">
+            <span class="mark">The front</span>
+            <h2>Every scale <em>stands up</em></h2>
+            <p>The snake looks straight at you, in high relief from the clouds to the tip of the tongue. Tilt it and the light runs from scale to scale.</p>
+          </div>
+          <img class="still" loading="lazy" src="/zodiac/stills/front.webp" width="1000" height="1000" alt="Front of the Snake talisman">
+        </div>
+      </div>
+
+      <div class="scene">
+        <div class="wrap">
+          <div class="say">
+            <span class="mark">The back</span>
+            <h2>Then turn <em>it over</em></h2>
+            <p>The back is sculpted too. The snake rests on a rock beside a lotus, with blossoms overhead and mountains behind.</p>
+          </div>
+          <img class="still" loading="lazy" src="/zodiac/stills/back.webp" width="1000" height="1000" alt="Back of the Snake talisman with the JS monogram, a resting snake, blossoms and mountains">
+        </div>
+      </div>
+
+      <div class="scene">
+        <div class="wrap">
+          <div class="say">
+            <span class="mark">The silver</span>
+            <h2>Eight sides, <em>one troy ounce</em></h2>
+            <dl>
+              <div><dt class="mark">Silver</dt><dd>.999 fine</dd></div>
+              <div><dt class="mark">Weight</dt><dd>1 troy oz</dd></div>
+              <div><dt class="mark">Width</dt><dd>33 mm, corner to corner</dd></div>
+              <div><dt class="mark">Relief</dt><dd>High front, medium back</dd></div>
+            </dl>
+          </div>
+          <img class="still" loading="lazy" src="/zodiac/stills/edge.webp" width="1000" height="1000" alt="The Snake talisman seen from its edge">
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <section class="twelve" id="twelve">
+    <div class="wrap">
+      <div class="sec-head"><div><h2>The Snake is first. <em>Eleven more are on the way.</em></h2>
+        <p>We’re sculpting the others now, and each one joins this page when it’s ready.</p></div></div>
+      <ul id="animals"></ul>
+      <div class="closing">
+        <a class="btn" href="#snake" data-open>Turn the Snake in 3D</a>
+        <span class="mark">Design preview, final relief set in CAD</span>
+      </div>
+    </div>
+  </section>
+
+  <div class="viewer" id="viewer" role="dialog" aria-modal="true" aria-label="3D viewer">
+    <div class="canvas" id="stage"></div>
+    <div class="loading" id="loading">Loading model</div>
+    <div class="vhead">
+      <a class="home" href="/" aria-label="JS Jewelry home"><img src="/img/logo-mark.png" width="320" height="243" alt="JS Jewelry"></a>
+      <button class="close" id="close" type="button">Close</button>
+      <p class="vname">JS Dynasty</p>
+      <p class="vsub">Zodiac Collection</p>
+      <div class="tabs" role="group" aria-label="Zodiac design"></div>
+    </div>
+    <div class="vfoot">
+      <div class="views" role="group" aria-label="View">
+        <button type="button" data-view="front">Front</button>
+        <button type="button" data-view="back">Back</button>
+        <button type="button" data-view="edge">Edge</button>
+        <button type="button" data-view="angle">Angle</button>
+        <button type="button" id="spin" aria-pressed="false">Spin</button>
+      </div>
+      <label class="light">Light <input id="light" type="range" min="-180" max="180" value="0" step="1" aria-label="Rotate studio light"></label>
+      <p class="spec"><b id="specname">Snake</b> &middot; Talisman Series &middot; Octagon 33 mm corner to corner<br>1 troy oz &middot; .999 silver &middot; Design preview, final relief set in CAD</p>
+    </div>
+  </div>
+
+<script type="importmap">
+{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}
+</script>
+<script type="module" src="/zodiac/zodiac.js"></script>
