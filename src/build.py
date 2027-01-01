@@ -21,6 +21,7 @@ NAV = [
     ("/shop/", "Ready to Ship"),
     ("/custom/", "Custom"),
     ("/grillz/", "Grillz"),
+    ("/zodiac/", "Zodiac"),
     ("/about/", "About"),
 ]
 
