@@ -40,6 +40,11 @@
   .tabs{pointer-events:auto;display:inline-flex;margin-top:14px;border:1px solid var(--line);border-radius:999px;padding:3px;background:rgba(5,5,6,.55);backdrop-filter:blur(8px)}
   .tabs button{padding:8px 18px;border-radius:999px;font-family:var(--display);font-size:16px;letter-spacing:.14em;text-transform:uppercase;color:var(--mute);transition:color .2s,background .2s}
   .tabs button[aria-pressed=true]{background:var(--bone);color:#0a0a0c}
+  .home{position:fixed;mix-blend-mode:screen;top:8px;left:14px;padding:6px 8px;line-height:0}
+  .home img{width:auto;height:clamp(40px,6.4vw,62px)}
+  .home:focus-visible{outline:1px solid #D9B45F}
+  @media (max-width:480px){.home{left:6px}}
+  @media (max-height:520px){.home{top:2px}.home img{height:36px}}
   @media (max-width:480px){.tabs button{padding:8px 12px;font-size:14px;letter-spacing:.1em}}
 </style>
 <header>
@@ -49,6 +54,7 @@
     <button data-coin="snake" aria-pressed="true">Snake</button>
   </div>
 </header>
+<a class="home" href="/" aria-label="JS Jewelry home"><img src="/img/logo-mark.png" width="320" height="243" alt="JS Jewelry"></a>
 
 <style>
   footer{position:fixed;left:0;right:0;bottom:0;padding:0 14px calc(14px + env(safe-area-inset-bottom,0px));display:flex;flex-direction:column;align-items:center;gap:10px;pointer-events:none}
