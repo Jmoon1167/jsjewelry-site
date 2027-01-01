@@ -57,7 +57,7 @@ const head = document.querySelector('body > header');
 let W = 1, H = 1, tops = [], at = null, sharp = 1, slow = 0;
 function measure() {
   if (viewing) return fit();
-  root.style.setProperty('--hd', head.offsetHeight + document.querySelector('.holiday-bar').offsetHeight + 'px');
+  root.style.setProperty('--hd', head.offsetHeight + 'px');
   W = box.clientWidth || 1; H = box.clientHeight || 1;
   tops = scenes.map(s => s.querySelector('.say').offsetTop);   // where the words start: on phones the coin sits above them
   renderer.setPixelRatio(Math.min(devicePixelRatio || 1, 2) * sharp); renderer.setSize(W, H, false);

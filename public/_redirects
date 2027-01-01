@@ -1,0 +1,3 @@
+# The holiday page came down Jan 1, 2027. Old links go to engagement rings.
+/holiday /engagement/ 302
+/holiday/* /engagement/ 302

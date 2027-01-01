@@ -16,8 +16,7 @@ main{background:radial-gradient(ellipse at 50% 30%,#131315 0%,#060607 55%,#000 1
 .still{width:100%}
 
 /* moving version: one coin stays on screen and turns as you scroll */
-.live .holiday-bar{position:relative;z-index:41}
-.live .tale{height:520vh;height:520svh;position:relative;margin-top:calc(-1*var(--hd,144px))}
+.live .tale{height:520vh;height:520svh;position:relative;margin-top:calc(-1*var(--hd,105px))}
 .live .scenes{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
 .live .coin3d,.live .scrim{display:block;position:absolute;inset:0;pointer-events:none}
 .live .coin3d{opacity:0;transition:opacity 1.2s}
@@ -27,7 +26,7 @@ main{background:radial-gradient(ellipse at 50% 30%,#131315 0%,#060607 55%,#000 1
 .live .scene{position:absolute;inset:0;opacity:0;pointer-events:none}
 .live .scene.on{pointer-events:auto}
 .live .scene.on:not([style]){opacity:1}
-.live .scene .wrap{height:100%;padding-top:var(--hd,144px);padding-bottom:0}
+.live .scene .wrap{height:100%;padding-top:var(--hd,105px);padding-bottom:0}
 .live .still{display:none}
 .live .cue{display:inline}
 
@@ -68,7 +67,7 @@ main{background:radial-gradient(ellipse at 50% 30%,#131315 0%,#060607 55%,#000 1
 .viewer{display:none;position:fixed;inset:0;z-index:60;background:radial-gradient(ellipse at 50% 46%,#17171a 0%,#0a0a0c 46%,#040405 100%)}
 .viewing{overflow:hidden}
 .viewing .viewer{display:block}
-.viewing body>header,.viewing .holiday-bar,.viewing body>footer,.viewing .tale,.viewing .twelve{visibility:hidden}
+.viewing body>header,.viewing body>footer,.viewing .tale,.viewing .twelve{visibility:hidden}
 .viewer button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .canvas{position:absolute;inset:0}
 .canvas canvas{display:block;width:100%;height:100%;outline:none}

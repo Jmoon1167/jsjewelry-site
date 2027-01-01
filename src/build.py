@@ -2,7 +2,7 @@
 """Builds the JS Jewelry site pages into public/.
 
 Edit content here, then run:  python3 src/build.py
-Shared header, mobile menu, banner and footer are defined once below.
+Shared header, mobile menu and footer are defined once below.
 """
 import os
 
@@ -12,10 +12,9 @@ PHONE_TEL = "+17472898808"
 PHONE = "(747) 289-8808"
 EMAIL = "jmoon1167@gmail.com"
 IG = "https://www.instagram.com/jsjewelryoc/"
-OG_DEFAULT = "/media/holiday-opener-poster.jpg"
+OG_DEFAULT = "/img/radiant-baguette-ring.jpg"
 
 NAV = [
-    ("/holiday/", "Holiday Set"),
     ("/engagement/", "Engagement"),
     ("https://design.jsjewelry.online/", "Design a Ring"),
     ("/shop/", "Ready to Ship"),
@@ -73,9 +72,7 @@ def header(active):
         for href, label in NAV
     )
     mlinks = "\n".join(f'    <a href="{href}"{cur(href)}>{label}</a>' for href, label in NAV)
-    return f"""<a class="holiday-bar" href="/holiday/"><b>Holiday Engagement Set</b> · 3 rings, one price: $2,800 · <span class="go">See the offer →</span></a>
-
-<header>
+    return f"""<header>
   <div class="wrap nav">
     <a class="brand" href="/" aria-label="JS Jewelry home">
       <img class="brand-mark" src="/img/logo-mark.png" width="320" height="243" alt="">
@@ -120,7 +117,6 @@ FOOTER = f"""</main>
       <div>
         <h4 class="mark">Work</h4>
         <ul>
-          <li><a href="/holiday/">Holiday Engagement Set</a></li>
           <li><a href="/engagement/">Engagement &amp; bands</a></li>
           <li><a href="/shop/">Ready to ship</a></li>
           <li><a href="/custom/">Custom work</a></li>
@@ -152,63 +148,6 @@ FOOTER = f"""</main>
 """
 
 # ---------------------------------------------------------------- sections
-
-RINGS_SVG = """<svg viewBox="0 0 520 360" role="img" aria-label="Three interlocking gold rings">
-            <defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8A6421"/><stop offset=".35" stop-color="#D9B45F"/><stop offset=".55" stop-color="#F7E7BE"/><stop offset=".8" stop-color="#C99A3E"/><stop offset="1" stop-color="#8A6421"/></linearGradient></defs>
-            <g fill="none" stroke="url(#g)"><ellipse cx="170" cy="215" rx="108" ry="108" stroke-width="7"/><ellipse cx="290" cy="215" rx="100" ry="100" stroke-width="3"/><ellipse cx="380" cy="215" rx="92" ry="92" stroke-width="12"/><path d="M150 112 L170 84 L190 112" stroke-width="3"/></g>
-            <g transform="translate(170 70)"><polygon points="0,-30 22,-12 0,22 -22,-12" fill="none" stroke="url(#g)" stroke-width="2"/></g>
-          </svg>"""
-
-
-def opener(caption=True):
-    cap = '<p class="illus mark">Rings shown for illustration</p>' if caption else ""
-    return f"""<div class="set-art">
-        <video class="opener" autoplay muted loop playsinline preload="auto" poster="/media/holiday-opener-poster.jpg" aria-label="Three gold rings turning in the light: oval halo engagement ring, matching pavé band, and men's band">
-          <source src="/media/holiday-opener.mp4" type="video/mp4">
-        </video>
-        <div class="opener-fallback" hidden>{RINGS_SVG}</div>
-        {cap}
-      </div>"""
-
-
-SPECS = """<ul>
-          <li><span class="mark">Her ring</span><span>2&nbsp;ct lab-grown diamond center, D color, VVS clarity. Solitaire, halo, 3/4 eternity, or any combination.</span></li>
-          <li><span class="mark">Her band</span><span>Matching wedding band, up to 2&nbsp;mm.</span></li>
-          <li><span class="mark">His band</span><span>5&nbsp;mm men's wedding band.</span></li>
-          <li><span class="mark">Metal</span><span>14K gold in yellow, white, or rose.</span></li>
-        </ul>
-        <p class="fine">Same price for any style or combination. Want a bigger center stone? Add $300 per carat, prorated.</p>"""
-
-
-def holiday_block(full, h="h2"):
-    if full:
-        body = SPECS + f"""
-        <div class="cta" style="margin-top:34px">
-          <a class="btn" href="#consult">Book your consultation</a>
-          <a class="btn-plain" href="tel:{PHONE_TEL}">Call or text {PHONE}</a>
-        </div>"""
-    else:
-        body = f"""<p class="fine" style="margin-top:22px;max-width:44ch">Engagement ring with a 2&nbsp;ct lab-grown center, her matching band and his band, in 14K gold of your choice. Any style, same price.</p>
-        <div class="cta" style="margin-top:30px">
-          <a class="btn" href="/holiday/">See the set</a>
-          <a class="btn-plain" href="/holiday/#consult">Book a consultation</a>
-        </div>"""
-    return f"""
-  <section id="holiday" class="band snow-wrap">
-    <div class="snow" aria-hidden="true"></div>
-    <div class="wrap set">
-      {opener()}
-      <div>
-        <span class="mark">Holiday 2026 · Limited offer</span>
-        <{h} class="h2" style="margin-top:16px">The Holiday <em>Engagement Set</em></{h}>
-        <div class="price-big gold-text">$2,800</div>
-        <p class="tag">Three rings. One price. Any style.</p>
-        {body}
-      </div>
-    </div>
-  </section>
-"""
-
 
 def page_head(eyebrow, title_html, lede):
     return f"""
@@ -374,7 +313,6 @@ PHOTOS = f"""
 
 def consult(preselect="", heading="Tell us about <em>your piece</em>", band=True):
     opts = [
-        ("holiday", "Holiday Engagement Set ($2,800)"),
         ("engagement", "Custom engagement ring"),
         ("bands", "Wedding bands"),
         ("shop", "A ready-to-ship piece"),
@@ -498,7 +436,7 @@ def home():
         </a>"""
         for href, n, alt, title, note in tiles
     )
-    body = holiday_block(full=False) + f"""
+    body = f"""
   <div class="wrap">
     <div class="hero">
       <div class="rise">
@@ -540,28 +478,8 @@ def home():
   </section>
 """ + VISIT.replace('<section id="visit">', '<section id="visit" class="band">')
     return (head("JS Jewelry · Custom fine jewelry, Orange County",
-                 "Custom engagement rings, wedding bands and fine jewelry at Asian Garden Mall in Westminster, CA. Holiday Engagement Set: three rings for $2,800.", "/")
+                 "Custom engagement rings, wedding bands and fine jewelry at Asian Garden Mall in Westminster, CA.", "/")
             + header("/") + body + FOOTER)
-
-
-def holiday():
-    steps = """
-  <section>
-    <div class="wrap">
-      <div class="sec-head"><h2>Make it <em>yours</em></h2></div>
-      <div class="hair"></div>
-      <div class="steps">
-        <div class="step"><div class="num gold-text">01</div><h3>Pick your style</h3><p>Solitaire, halo, 3/4 eternity, or any combination. The price stays $2,800 whichever you choose.</p></div>
-        <div class="step"><div class="num gold-text">02</div><h3>Pick your gold</h3><p>14K yellow, white, or rose gold, matched across all three rings.</p></div>
-        <div class="step"><div class="num gold-text">03</div><h3>Size your center</h3><p>A 2&nbsp;ct lab-grown center, D color, VVS clarity. Want more? Add $300 per carat, prorated.</p></div>
-      </div>
-    </div>
-  </section>
-"""
-    body = holiday_block(full=True, h="h1") + steps + SHIPPING + DIAMONDS + consult("holiday", "Design your <em>set</em>", band=False)
-    return (head("Holiday Engagement Set · 3 rings for $2,800 · JS Jewelry",
-                 "Engagement ring with a 2 ct lab-grown center (D, VVS), her matching band and his 5 mm band in 14K gold. Any style, one price: $2,800.", "/holiday/")
-            + header("/holiday/") + body + FOOTER)
 
 
 def engagement():
@@ -574,19 +492,9 @@ def engagement():
   <section class="band">
     <div class="wrap callout">
       <div>
-        <span class="mark">Holiday 2026</span>
-        <h2 style="margin-top:12px">Ring and both bands, <span class="gold-text">$2,800</span></h2>
-        <p class="fine" style="margin-top:12px">2&nbsp;ct lab-grown center, D color, VVS clarity, any style, 14K gold of your choice.</p>
-      </div>
-      <a class="btn" href="/holiday/">See the Holiday Set</a>
-    </div>
-  </section>
-  <section class="band">
-    <div class="wrap callout">
-      <div>
         <span class="mark">Ring Designer</span>
         <h2 style="margin-top:12px">Design your ring <em>in 3D</em></h2>
-        <p class="fine" style="margin-top:12px">Pick the setting, cut, carat and metal, watch it sparkle, and try it on with your camera. Any 2&nbsp;ct lab-grown ring in 14K gold is <span class="gold-text">$1,800</span>.</p>
+        <p class="fine" style="margin-top:12px">Pick the setting, cut, carat and metal, watch it sparkle, and try it on with your camera.</p>
       </div>
       <a class="btn" href="https://design.jsjewelry.online/">Open the designer</a>
     </div>
@@ -745,7 +653,7 @@ def notfound():
     body = page_head("Page not found", "This piece <em>isn't here.</em>",
                      "The page you were looking for has moved. Try one of these instead.") + """
   <section style="padding-top:0">
-    <div class="wrap"><div class="cta"><a class="btn" href="/">Back to home</a><a class="btn-plain" href="/holiday/">Holiday Engagement Set</a><a class="btn-plain" href="/shop/">Ready to ship</a></div></div>
+    <div class="wrap"><div class="cta"><a class="btn" href="/">Back to home</a><a class="btn-plain" href="/engagement/">Engagement rings</a><a class="btn-plain" href="/shop/">Ready to ship</a></div></div>
   </section>
 """
     return head("Page not found · JS Jewelry", "JS Jewelry, custom fine jewelry in Orange County.", "/404") + header("") + body + FOOTER
@@ -754,7 +662,6 @@ def notfound():
 PAGES = {
     "404.html": notfound,
     "index.html": home,
-    "holiday/index.html": holiday,
     "engagement/index.html": engagement,
     "shop/index.html": shop,
     "custom/index.html": custom,
