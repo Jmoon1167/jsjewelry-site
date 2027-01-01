@@ -45,8 +45,8 @@ const failed = err => { console.error(err); $('loading').textContent = 'Model co
 // ---- introduction: one pose per scene; the coin keeps turning the same way round ----
 //            turn           tilt  size  roll   centre of interest  light
 const POSES = [
-  { az: -.52,            el: .13,  s: 1,    roll: .05,  ty: 0,   light: -.2, sway: .4 },
-  { az: .2,              el: .04,  s: 1.62, roll: 0,    ty: .14, light: .25, sway: .4 },
+  { az: -.44,            el: .13,  s: 1,    roll: .05,  ty: 0,   light: .58, sway: .18 },
+  { az: .2,              el: .04,  s: 1.62, roll: 0,    ty: .14, light: .15, sway: .3 },
   { az: Math.PI - .26,   el: .06,  s: 1,    roll: 0,    ty: 0,   light: -.1, sway: .4 },
   { az: Math.PI * 1.5 + .3, el: .1, s: 1.02, roll: -.3, ty: 0,   light: .4, sway: .18 },
 ];
