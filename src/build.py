@@ -737,7 +737,7 @@ def zodiac():
     with open(os.path.join(os.path.dirname(__file__), "zodiac.html")) as f:
         body = f.read()
     return (head("JS Dynasty Zodiac Collection · Silver Talismans in 3D · JS Jewelry",
-                 "Twelve zodiac animals as octagon talismans, one troy ounce of .999 fine silver each. Turn the Snake in 3D.", "/zodiac/", robots="noindex")
+                 "Twelve zodiac animals as octagon talismans, one troy ounce of .999 fine silver each. Turn the Snake in 3D.", "/zodiac/")
             + header("/zodiac/") + body + FOOTER)
 
 
