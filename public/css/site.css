@@ -209,7 +209,41 @@ a:focus-visible,button:focus-visible{outline:1px solid var(--gold);outline-offse
 
 /* ---- Timing ---- */
 .timing{margin-top:56px}
-.timing-row{display:grid;grid-template-columns:1fr 1fr;gap:40px;margin-top:22px;padding-top:28px;border-top:1px solid var(--line)}
+.timing-row{display:grid;grid-template-columns:repeat(3,1fr);gap:40px;margin-top:22px;padding-top:28px;border-top:1px solid var(--line)}
 .timing-row .mark{color:var(--bone)}
+.timing .pay-num{font-variant-numeric:lining-nums}
 .timing-row p{color:#A9A59D;font-size:14.5px;margin-top:10px;max-width:44ch}
 @media (max-width:920px){.timing-row{grid-template-columns:1fr;gap:30px}}
+
+/* ---- Everyday ring prices ---- */
+.rates ul{list-style:none;display:grid;grid-template-columns:repeat(5,1fr);margin-top:18px;border-block:1px solid var(--line)}
+.rates li{padding:16px 0 14px 26px;border-left:1px solid var(--line)}
+.rates li:first-child{padding-left:0;border-left:0}
+.rates .ct{display:block;font-size:15px;color:#CFCBC3}
+.rates .amt{display:inline-block;font-family:var(--display);font-weight:400;font-size:clamp(34px,3.7vw,50px);line-height:1.1;font-variant-numeric:lining-nums;margin-top:4px}
+.rates .mark{color:#A9A59D}
+.rates .terms{color:#CFCBC3;margin-top:18px}
+.rates .incl{color:var(--bone);margin-top:18px}
+.rates .incl+.terms{margin-top:4px}
+.open{grid-template-columns:1.25fr 1fr;grid-template-areas:"say pic" "go pic" "rates rates";grid-template-rows:1fr auto auto;gap:0 64px;padding:44px 0 64px}
+.open-say{grid-area:say;align-self:end}
+.open-go{grid-area:go;align-self:start;margin-top:30px}
+.open-pic{grid-area:pic}
+.open-pic{align-self:center}
+.open-pic img{aspect-ratio:5/4;object-fit:cover;object-position:50% 72%}
+.open .rates{grid-area:rates;margin-top:36px}
+.open h1{max-width:15ch;font-size:clamp(44px,4.6vw,64px)}
+.open .lede{margin-top:22px;max-width:44ch}
+.open .eyebrow{margin-bottom:24px}
+@media (max-width:920px){
+  .rates ul{grid-template-columns:1fr}
+  .rates li,.rates li:first-child{display:flex;align-items:baseline;justify-content:space-between;padding:11px 0;border-left:0;border-top:1px solid var(--line)}
+  .rates li:first-child{border-top:0}
+  .rates .ct{font-size:17px}
+  .rates .amt{font-size:32px;margin-top:0}
+  .open{grid-template-columns:minmax(0,1fr);grid-template-areas:"say" "rates" "go" "pic";grid-template-rows:none;gap:0;padding:40px 0 56px}
+  .open h1{font-size:42px}
+  .open .rates{margin-top:32px}
+  .open-go{margin-top:30px}
+  .open-pic{margin-top:44px}
+}

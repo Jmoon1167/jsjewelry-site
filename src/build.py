@@ -149,6 +149,28 @@ FOOTER = f"""</main>
 
 # ---------------------------------------------------------------- sections
 
+# Everyday starting prices for custom engagement rings, by lab diamond center stone.
+# Change a number here and every page follows. The ring designer keeps its own copy
+# in the jsjewelry-designer repo (src/jsj-pricing.js).
+RING_PRICES = [(1, "$1,200"), (2, "$1,500"), (3, "$1,800"), (4, "$2,100"), (5, "$2,400")]
+RING_INCLUDES = "D color, VVS clarity lab diamond center, set in 14K gold."
+
+
+def ring_prices():
+    rows = "\n".join(
+        f'          <li><span class="ct">{c} carat</span><span class="amt gold-text">{p}</span></li>'
+        for c, p in RING_PRICES
+    )
+    return f"""<div class="rates">
+        <p class="mark">Starting price by lab diamond center stone</p>
+        <ul>
+{rows}
+        </ul>
+        <p class="incl">{RING_INCLUDES}</p>
+        <p class="terms">Any style, any shape, fully custom. Finished in 1 week once you approve the design.</p>
+      </div>"""
+
+
 def page_head(eyebrow, title_html, lede):
     return f"""
   <section class="phead">
@@ -220,7 +242,7 @@ STEPS = """
         <div class="step">
           <div class="num gold-text">04</div>
           <h3>Finished and shipped</h3>
-          <p>Most pieces take 5 to 10 business days once your design and price are approved. We photograph your finished piece, you pay the balance in full, and we ship it free by next-day air, fully insured.</p>
+          <p>Custom engagement rings take 1 week once your design and price are approved. Most other pieces take 5 to 10 business days. We photograph your finished piece, you pay the balance in full, and we ship it free by next-day air, fully insured.</p>
         </div>
       </div>
 
@@ -249,7 +271,8 @@ STEPS = """
       <div class="timing">
         <span class="mark">How long it takes</span>
         <div class="timing-row">
-          <div><div class="pay-num gold-text">5&ndash;10</div><span class="mark">Business days</span><p>Most pieces, including fully custom engagement rings, once the CAD design and price are approved.</p></div>
+          <div><div class="pay-num gold-text">1</div><span class="mark">Week</span><p>Custom engagement rings, any style, once the CAD design and price are approved.</p></div>
+          <div><div class="pay-num gold-text">5&ndash;10</div><span class="mark">Business days</span><p>Most other pieces, once the CAD design and price are approved.</p></div>
           <div><div class="pay-num gold-text">3&ndash;4</div><span class="mark">Weeks</span><p>Larger, more intricate pieces, like big pendants with a lot of stone setting and detailed design work.</p></div>
         </div>
       </div>
@@ -438,19 +461,20 @@ def home():
     )
     body = f"""
   <div class="wrap">
-    <div class="hero">
-      <div class="rise">
-        <div class="eyebrow"><span class="bar"></span><span class="mark">Custom fine jewelry · Orange County</span></div>
-        <h1>Finished pieces,<br>and pieces that<br><em>don't exist yet.</em></h1>
-        <p class="lede">A small case of work that's ready to ship, and a bench that builds the rest to order. Every stone chosen for fire and brilliance.</p>
-        <div class="cta">
-          <a class="btn" href="/shop/">Shop ready to ship</a>
-          <a class="btn-plain" href="/custom/">Start a commission</a>
-        </div>
+    <div class="hero open">
+      <div class="open-say rise">
+        <div class="eyebrow"><span class="bar"></span><span class="mark">Custom engagement rings · Orange County</span></div>
+        <h1>Lab diamonds haven't cost this little <em>in a long time.</em></h1>
+        <p class="lede">So these are our everyday prices for custom engagement rings from now on. There's no sale to wait for.</p>
       </div>
-      <div class="shot hero-shot rise d">
+      <div class="cta open-go rise">
+        <a class="btn" href="/about/?interest=engagement#consult">Start your ring</a>
+        <a class="btn-plain" href="https://design.jsjewelry.online/">Design it in 3D</a>
+      </div>
+      <div class="shot hero-shot open-pic rise d">
         {img("cushion-hidden-halo.jpg", "Cushion-cut diamond ring with a hidden halo and pavé band", 1000, 1250, lazy=False)}
       </div>
+      {ring_prices()}
     </div>
   </div>
 
@@ -478,7 +502,7 @@ def home():
   </section>
 """ + VISIT.replace('<section id="visit">', '<section id="visit" class="band">')
     return (head("JS Jewelry · Custom fine jewelry, Orange County",
-                 "Custom engagement rings, wedding bands and fine jewelry at Asian Garden Mall in Westminster, CA.", "/")
+                 "Custom engagement rings from $1,200 with a 1 carat lab diamond center, any style, finished in 1 week. JS Jewelry at Asian Garden Mall in Westminster, CA.", "/")
             + header("/") + body + FOOTER)
 
 
@@ -488,7 +512,15 @@ def engagement():
         piece("oval-eternity-band.jpg", SHOP_ITEMS[3][1], "Oval eternity band", ["14K gold", "Lab diamonds", "Oval cut"], price="$1,500", ask=True),
         piece("cushion-hidden-halo.jpg", "Cushion-cut diamond ring with a hidden halo and pavé band", "Cushion with hidden halo", ["Cushion cut", "Hidden halo", "Pavé band"], note="A halo tucked under the stone, so it only shows from the side.", w=1000, h=1250),
     ] + [piece(n, a, t, m, note=nt) for n, a, t, m, nt in MTO])
-    callout = """
+    callout = f"""
+  <section class="band" id="prices">
+    <div class="wrap">
+      <div class="sec-head"><h2>Custom ring <em>prices</em></h2></div>
+      <div class="hair"></div>
+      {ring_prices()}
+      <div class="cta"><a class="btn" href="/about/?interest=engagement#consult">Start your ring</a></div>
+    </div>
+  </section>
   <section class="band">
     <div class="wrap callout">
       <div>
@@ -512,7 +544,7 @@ def engagement():
       </div>
     </div>
   </section>
-""" + SHIPPING + DIAMONDS + cta_band("Start with a <em>conversation</em>", "Bring a screenshot, a sketch, or just a feeling. We'll quote the stone and the setting separately so you know exactly what you're paying for.", "/about/?interest=engagement#consult", "Book a consultation"))
+""" + SHIPPING + DIAMONDS + cta_band("Start with a <em>conversation</em>", "Bring a screenshot, a sketch, or just a feeling. You see the design and the final price before we start making it.", "/about/?interest=engagement#consult", "Book a consultation"))
     return (head("Engagement Rings &amp; Wedding Bands · JS Jewelry, Orange County",
                  "Custom engagement rings and wedding bands in 14K gold, designed in Orange County. Solitaires, halos, hidden halos and eternity bands. Lab-grown or natural.", "/engagement/")
             + header("/engagement/") + body + FOOTER)
