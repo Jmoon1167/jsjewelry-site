@@ -7,7 +7,7 @@
   if(/^#(rat|ox|tiger|rabbit|dragon|snake|horse|goat|monkey|rooster|dog|pig)$/.test(location.hash))document.documentElement.classList.add('viewing');})();
 </script>
 
-  <div class="tale" id="tale">
+  <div class="tale" id="tale" data-coin="{{id}}">
     <div class="scenes">
       <div class="coin3d" id="coin3d" aria-hidden="true"></div>
       <div class="scrim" aria-hidden="true"></div>
@@ -16,11 +16,11 @@
         <div class="wrap">
           <div class="say">
             <div class="eyebrow"><span class="bar"></span><span class="mark">JS Dynasty · Zodiac Collection</span></div>
-            <h1>Twelve animals, <em>one ounce of silver each</em></h1>
-            <p>We’re making the whole zodiac as octagon talismans in .999 fine silver. The Snake is first.</p>
-            <div class="cta"><a class="btn" href="#snake" data-open>Turn the coin</a><span class="mark cue">or scroll</span></div>
+            <h1>{{h1}}</h1>
+            <p>{{intro}}</p>
+            <div class="cta"><a class="btn" href="#{{id}}" data-open>Turn the coin</a><span class="mark cue">or scroll</span></div>
           </div>
-          <img class="still" src="/zodiac/stills/angle.webp" width="1000" height="1000" alt="Silver octagon talisman with a snake’s head in high relief, seen at an angle">
+          <img class="still" src="{{stills}}angle.webp" width="1000" height="1000" alt="{{alt_angle}}">
         </div>
       </div>
 
@@ -28,10 +28,10 @@
         <div class="wrap">
           <div class="say">
             <span class="mark">The front</span>
-            <h2>Every scale <em>stands up</em></h2>
-            <p>The snake looks straight at you, in high relief from the clouds to the tip of the tongue. Tilt it and the light runs from scale to scale.</p>
+            <h2>{{front_h}}</h2>
+            <p>{{front_p}}</p>
           </div>
-          <img class="still" loading="lazy" src="/zodiac/stills/front.webp" width="1000" height="1000" alt="Front of the Snake talisman">
+          <img class="still" loading="lazy" src="{{stills}}front.webp" width="1000" height="1000" alt="Front of the {{name}} talisman">
         </div>
       </div>
 
@@ -40,9 +40,9 @@
           <div class="say">
             <span class="mark">The back</span>
             <h2>Then turn <em>it over</em></h2>
-            <p>The back is sculpted too. The snake rests on a rock beside a lotus, with blossoms overhead and mountains behind.</p>
+            <p>{{back_p}}</p>
           </div>
-          <img class="still" loading="lazy" src="/zodiac/stills/back.webp" width="1000" height="1000" alt="Back of the Snake talisman with the JS monogram, a resting snake, blossoms and mountains">
+          <img class="still" loading="lazy" src="{{stills}}back.webp" width="1000" height="1000" alt="{{alt_back}}">
         </div>
       </div>
 
@@ -58,7 +58,7 @@
               <div><dt class="mark">Relief</dt><dd>High front, medium back</dd></div>
             </dl>
           </div>
-          <img class="still" loading="lazy" src="/zodiac/stills/edge.webp" width="1000" height="1000" alt="The Snake talisman seen from its edge">
+          <img class="still" loading="lazy" src="{{stills}}edge.webp" width="1000" height="1000" alt="The {{name}} talisman seen from its edge">
         </div>
       </div>
     </div>
@@ -66,11 +66,11 @@
 
   <section class="twelve" id="twelve">
     <div class="wrap">
-      <div class="sec-head"><div><h2>The Snake is first. <em>Eleven more are on the way.</em></h2>
+      <div class="sec-head"><div><h2>The Snake and the Goat are here. <em>Ten more are on the way.</em></h2>
         <p>We’re sculpting the others now, and each one joins this page when it’s ready.</p></div></div>
       <ul id="animals"></ul>
       <div class="closing">
-        <a class="btn" href="#snake" data-open>Turn the Snake in 3D</a>
+        <a class="btn" href="#{{id}}" data-open>Turn the {{name}} in 3D</a>
         <span class="mark">Design preview, final relief set in CAD</span>
       </div>
     </div>
@@ -95,7 +95,7 @@
         <button type="button" id="spin" aria-pressed="false">Spin</button>
       </div>
       <label class="light">Light <input id="light" type="range" min="-180" max="180" value="0" step="1" aria-label="Rotate studio light"></label>
-      <p class="spec"><b id="specname">Snake</b> &middot; Talisman Series &middot; Octagon 33 mm corner to corner<br>1 troy oz &middot; .999 silver &middot; Design preview, final relief set in CAD</p>
+      <p class="spec"><b id="specname">{{name}}</b> &middot; Talisman Series &middot; Octagon 33 mm corner to corner<br>1 troy oz &middot; .999 silver &middot; Design preview, final relief set in CAD</p>
     </div>
   </div>
 

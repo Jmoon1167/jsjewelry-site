@@ -3,7 +3,9 @@ import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { loadSilverCoin } from './silver.js';
 
-const COINS = ['snake'];   // finished coins: each is a folder of the same name
+const COINS = ['snake', 'goat'];   // finished coins: each is a folder of the same name
+const HOME = document.getElementById('tale').dataset.coin;   // the coin this page is about
+const pageOf = id => id === COINS[0] ? '/zodiac/' : `/zodiac/${id}/`;
 const ANIMALS = [['Rat', '鼠'], ['Ox', '牛'], ['Tiger', '虎'], ['Rabbit', '兔'], ['Dragon', '龍'], ['Snake', '蛇'], ['Horse', '馬'], ['Goat', '羊'], ['Monkey', '猴'], ['Rooster', '雞'], ['Dog', '狗'], ['Pig', '豬']];
 const $ = id => document.getElementById(id), root = document.documentElement, all = s => document.querySelectorAll(s);
 
@@ -12,7 +14,7 @@ const oct = (r, c) => `<polygon class="oct ${c}" points="${[...Array(8)].map((_,
 $('animals').innerHTML = ANIMALS.map(([name, sign]) => {
   const id = name.toLowerCase();
   return COINS.includes(id)
-    ? `<li><a href="#${id}" data-open><img src="/zodiac/${id}/thumb.webp" width="500" height="500" alt=""><span class="name">${name}</span></a></li>`
+    ? `<li><a href="${id === HOME ? `#${id}" data-open` : `${pageOf(id)}"`}><img src="/zodiac/${id}/thumb.webp" width="500" height="500" alt=""><span class="name">${name}</span></a></li>`
     : `<li><svg viewBox="0 0 100 100" aria-hidden="true">${oct(50, '')}${oct(44, 'in')}<text x="50" y="62.5">${sign}</text></svg><span class="name">${name}</span></li>`;
 }).join('');
 document.querySelector('.tabs').innerHTML = COINS.map(c => `<button type="button" data-coin="${c}">${c}</button>`).join('');
@@ -38,7 +40,7 @@ function load(name) {
     silver[name] = s; s.setLight(lightAngle); scene.add(s.group); show(); return s;
   });
 }
-function show() { for (const k in silver) silver[k].group.visible = (k === (viewing ? current : COINS[0])); requestRender(); }
+function show() { for (const k in silver) silver[k].group.visible = (k === (viewing ? current : HOME)); requestRender(); }
 function setLight(a) { for (const k in silver) silver[k].setLight(a); }
 const failed = err => { console.error(err); $('loading').textContent = 'Model could not load'; root.classList.remove('live'); live = false; };
 
@@ -123,9 +125,9 @@ function showCoin(name) {
   load(name).then(() => { if (current === name) { $('loading').classList.add('done'); show(); } }).catch(failed);
 }
 
-// ---- switching between the two; #snake opens the viewer, and links to coins that are not ready yet open the first one ----
+// ---- switching between the two; #snake or #goat opens the viewer, and links to coins that are not ready yet open this page's coin ----
 let pushed = false, opener = null, back = 0;
-const wanted = () => { const h = location.hash.slice(1).toLowerCase(); return ANIMALS.some(a => a[0].toLowerCase() === h) ? (COINS.includes(h) ? h : COINS[0]) : null; };
+const wanted = () => { const h = location.hash.slice(1).toLowerCase(); return ANIMALS.some(a => a[0].toLowerCase() === h) ? (COINS.includes(h) ? h : HOME) : null; };
 function route() {
   const name = wanted();
   if (name) {
@@ -143,7 +145,7 @@ function route() {
       if (was) { scrollTo(0, back); opener && opener.focus({ preventScroll: true }); }
     }
     measure(); show();
-    if (live) load(COINS[0]).then(() => box.classList.add('ready')).catch(failed);
+    if (live) load(HOME).then(() => box.classList.add('ready')).catch(failed);
   }
 }
 function setHash(how, name) { try { history[how](null, '', name ? '#' + name : location.pathname + location.search); } catch (e) { /* some preview frames refuse this */ } }
