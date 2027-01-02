@@ -680,7 +680,7 @@ ZODIAC = {
     "snake": dict(
         name="Snake", path="/zodiac/", stills="/zodiac/stills/",
         title="JS Dynasty Zodiac Collection · Silver Talismans in 3D · JS Jewelry",
-        desc="Twelve zodiac animals as octagon talismans, one troy ounce of .999 fine silver each. Turn the Snake and the Goat in 3D.",
+        desc="Twelve zodiac animals as octagon talismans, one troy ounce of .999 fine silver each. Turn the Snake, the Goat and the Tiger in 3D.",
         h1="Twelve animals, <em>one ounce of silver each</em>",
         intro="We’re making the whole zodiac as octagon talismans in .999 fine silver. The Snake is first.",
         alt_angle="Silver octagon talisman with a snake’s head in high relief, seen at an angle",
@@ -699,6 +699,17 @@ ZODIAC = {
         front_p="The goat looks straight at you, in high relief from the horns to the tip of the beard. Tilt it and the light runs from ridge to ridge.",
         back_p="The back is sculpted too. The goat stands on a rock beside an old pine, with the moon above and mountains behind.",
         alt_back="Back of the Goat talisman with the JS monogram, a goat standing on a rock, a pine, the moon and mountains"),
+    "tiger": dict(
+        name="Tiger", path="/zodiac/tiger/", stills="/zodiac/tiger/stills/",
+        title="Tiger Zodiac Talisman in Silver · JS Dynasty in 3D · JS Jewelry",
+        desc="The Tiger from the JS Dynasty Zodiac Collection, an octagon talisman in one troy ounce of .999 fine silver. Turn it in 3D.",
+        h1="The Tiger, <em>one ounce of silver</em>",
+        intro="We’re making the whole zodiac as octagon talismans in .999 fine silver. The Tiger is the third.",
+        alt_angle="Silver octagon talisman with a roaring tiger’s head in high relief, seen at an angle",
+        front_h="Every stripe <em>stands out</em>",
+        front_p="The tiger roars straight at you, in high relief from the ears to the fangs. Tilt it and the light runs from stripe to stripe.",
+        back_p="The back is sculpted too. The tiger steps out of a cave into a stream, with bamboo on one side and broad leaves on the other.",
+        alt_back="Back of the Tiger talisman with the JS monogram, a tiger stepping into a stream, a cave and bamboo"),
 }
 
 
@@ -732,6 +743,7 @@ PAGES = {
     "about/index.html": about,
     "zodiac/index.html": zodiac,
     "zodiac/goat/index.html": lambda: zodiac("goat"),
+    "zodiac/tiger/index.html": lambda: zodiac("tiger"),
 }
 
 if __name__ == "__main__":

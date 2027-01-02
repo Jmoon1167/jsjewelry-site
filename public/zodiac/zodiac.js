@@ -3,7 +3,7 @@ import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { loadSilverCoin } from './silver.js';
 
-const COINS = ['snake', 'goat'];   // finished coins: each is a folder of the same name
+const COINS = ['snake', 'goat', 'tiger'];   // finished coins: each is a folder of the same name
 const HOME = document.getElementById('tale').dataset.coin;   // the coin this page is about
 const pageOf = id => id === COINS[0] ? '/zodiac/' : `/zodiac/${id}/`;
 const ANIMALS = [['Rat', '鼠'], ['Ox', '牛'], ['Tiger', '虎'], ['Rabbit', '兔'], ['Dragon', '龍'], ['Snake', '蛇'], ['Horse', '馬'], ['Goat', '羊'], ['Monkey', '猴'], ['Rooster', '雞'], ['Dog', '狗'], ['Pig', '豬']];
@@ -125,7 +125,7 @@ function showCoin(name) {
   load(name).then(() => { if (current === name) { $('loading').classList.add('done'); show(); } }).catch(failed);
 }
 
-// ---- switching between the two; #snake or #goat opens the viewer, and links to coins that are not ready yet open this page's coin ----
+// ---- switching between the two; #snake, #goat or #tiger opens the viewer, and links to coins that are not ready yet open this page's coin ----
 let pushed = false, opener = null, back = 0;
 const wanted = () => { const h = location.hash.slice(1).toLowerCase(); return ANIMALS.some(a => a[0].toLowerCase() === h) ? (COINS.includes(h) ? h : HOME) : null; };
 function route() {
